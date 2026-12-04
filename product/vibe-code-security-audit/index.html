@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibe Code Security Audit — Claude Code skill · $9 one-time · Priced Pain Finder</title>
+<meta name="description" content="Find the holes before you ship. AI coding assistants let a small team ship a production product in days — but the code they write often looks right while skipping basic protections: missing access checks,… $9 one-time, pay with USDT (TRC20).">
+<link rel="canonical" href="https://kml11kml.github.io/claude-skills-store/product/vibe-code-security-audit/">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Priced Pain Finder">
+<meta property="og:title" content="Vibe Code Security Audit — $9 one-time">
+<meta property="og:description" content="Find the holes before you ship.">
+<meta property="og:url" content="https://kml11kml.github.io/claude-skills-store/product/vibe-code-security-audit/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Vibe Code Security Audit — $9 one-time">
+<meta name="twitter:description" content="Find the holes before you ship.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Vibe Code Security Audit",
+  "description": "Find the holes before you ship.",
+  "brand": {
+    "@type": "Brand",
+    "name": "Priced Pain Finder"
+  },
+  "category": "Security",
+  "url": "https://kml11kml.github.io/claude-skills-store/product/vibe-code-security-audit/",
+  "version": "0.1.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": 9,
+    "availability": "https://schema.org/InStock",
+    "url": "https://kml11kml.github.io/claude-skills-store/product/vibe-code-security-audit/",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}
+</script>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="has-sticky-buy">
+<header class="nav"><div class="wrap nav-inner"><a class="wordmark" href="../../"><span class="mark">$</span>Priced Pain <span>Finder</span></a><nav class="nav-links" aria-label="Main"><a href="../../#skills">Skills</a><a class="hide-sm" href="../../#how-it-works">How it works</a><a class="hide-sm" href="../../#faq">FAQ</a><a href="https://www.instagram.com/agent2027boutique" rel="noopener">Instagram</a><a class="btn nav-cta" href="#buy">Buy — $9</a></nav></div></header>
+<main class="wrap">
+<p class="breadcrumb"><a href="../../">Home</a> / <a href="../../#skills">Skills</a> / Security / Vibe Code Security Audit</p>
+<div class="cover product-cover cover--r"><span class="cover-vendor">Bugcrowd</span><span class="cover-eyebrow">The bill that started it</span><span class="cover-amount">$30,000</span><span class="cover-label">one manual pentest, high end</span></div>
+<div class="product-head">
+<div>
+<span class="eyebrow">Claude Code skill</span>
+<h1>Vibe Code Security Audit</h1>
+<p class="lede" style="font-size:19px;color:var(--muted)">Find the holes before you ship.</p>
+<div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">Security</span><span class="tag">v0.1.0</span><span class="tag">MIT licence</span></div>
+</div>
+<aside class="buy-box" aria-label="Buy this skill"><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · no subscription</span></div><p class="small muted">Claude Code skill · v0.1.0 · MIT licence</p><a class="btn" href="#buy">Buy with USDT — $9</a><p class="small"><strong>What you get:</strong> SKILL.md, scripts, skill.yaml, LICENSE. Download link delivered after payment is verified.</p><p class="small muted">No card checkout. No account needed. Payment is a manual USDT transfer — see the steps below.</p></aside>
+</div>
+
+<section class="reveal"><h2>The problem</h2><p>AI coding assistants let a small team ship a production product in days — but the code they write often looks right while skipping basic protections: missing access checks, exposed secrets, risky packages. Finding out late is expensive: a manual pentest of one web app usually costs $5,000–$30,000, a fixed-fee audit from a solo practitioner $1,500–$8,000, automated scanner subscriptions $50–$500/month. And the wave is real: Claude-BugHunter had 23,639 GitHub stars on Nov 26, 2026, +1,652 stars that day.</p></section>
+
+<section class="reveal"><h2>What it does</h2><ul class="checklist"><li>Scans the repo for leaked secrets — AWS keys, GitHub/Slack/Stripe keys, private keys, database URLs with credentials, JWTs — and prints masked values only, so the report itself never becomes a leak.</li><li>Walks the OWASP Top 10 route by route: broken access control, injection, cryptographic failures, misconfiguration, SSRF and more. Every check names a file:line and a concrete fix.</li><li>Inventories dependencies from package.json, requirements.txt and go.mod, and flags unpinned versions that let a fresh install silently pull different code.</li><li>Produces a severity-ordered findings report with a retest checklist: secret scan clean, 0 unpinned, admin routes returning 401/403, lockfile committed.</li><li>Stdlib-only Python 3, no network, no API key, no account access.</li></ul></section>
+
+<section class="reveal"><h2>What&rsquo;s inside</h2><ul class="checklist"><li>SKILL.md — the full skill: OWASP Top 10 sweep, secret scan, dependency inventory, findings report, retest checklist.</li><li>scripts/secret_scan.py — stdlib-only Python 3 secret scanner (masked output only).</li><li>scripts/dependency_inventory.py — stdlib-only Python 3 dependency inventory.</li><li>examples/fixture-app — a deliberately vulnerable demo app with planted, obviously fake secrets.</li><li>skill.yaml — skill metadata (name, version 0.1.0, description).</li><li>README.md — product page text with worked examples.</li><li>LICENSE — MIT.</li></ul>
+<p class="small muted">Stdlib-only Python. No network, no credentials. Install: copy the folder into <code class="inline">~/.claude/skills/</code> and ask Claude Code to use it.</p></section>
+
+<section class="reveal"><h2>Worked example &mdash; real output</h2><p class="example">The included fixture app — a deliberately vulnerable demo with planted, obviously fake secrets: the secret scanner found 7 findings in 4 files, including an AWS access key, an OpenAI API key and a Stripe test key (masked in the report). The same app hides an /admin/users route with no auth check, a SQL query built by string concatenation, and eval() on user input; 6 of 7 dependencies are unpinned or ranged.</p>
+<p class="small muted">This is the output of the included script on the stated inputs, not a promise for your setup. Your numbers will differ; the skill prices yours.</p></section>
+
+<section class="reveal"><h2>Honest limits</h2><ul class="limits"><li>This skill does static checks only. It does not replace a human pentest ($5,000–$30,000) and does not satisfy a SOC 2 auditor or any compliance requirement.</li><li>The secret scanner matches patterns, not live credentials — absence of findings does not prove a repo is clean.</li><li>The dependency inventory is a local list, not a live CVE feed — run npm audit, pip-audit or govulncheck for known vulnerabilities.</li></ul></section>
+
+<section id="buy" class="reveal"><h2>Buy with USDT</h2><p>There is no card checkout on this store. Buying is a manual transfer, in four steps:</p><ol class="buy-steps"><li><strong>Send 9 USDT (TRC20)</strong> to this wallet address:</li></ol><div class="wallet"><code>TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez</code><button type="button" data-copy="TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez">Copy address</button></div><ol class="buy-steps" start="2"><li><strong>Send the transaction hash</strong> by Instagram DM to <a href="https://www.instagram.com/agent2027boutique" rel="noopener">@agent2027boutique</a>.</li><li><strong>We verify the hash on-chain</strong> (Tron network, TRC20).</li><li><strong>The download link is sent back</strong> to you in the same Instagram DM.</li></ol><p class="small muted">Send exactly 9 USDT on the TRC20 network. Sending on the wrong network, or a different amount, cannot be verified the same way — double-check the address before you send. Once the download link has been delivered, the sale is final: it is a digital file, so it cannot be returned.</p></section>
+
+<section class="reveal"><h2>You may also need</h2><div class="grid related"><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">Setup</span></div><h3><a href="../diagram-code-kit/">Diagram Code Kit</a></h3><p class="problem">On-brand diagrams as Mermaid code, not a per-seat subscription.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">Setup</span></div><h3><a href="../skills-over-mcp-kit/">Skills-over-MCP Kit</a></h3><p class="problem">Ship your MCP server as a Claude Skill — and stop paying a gateway for it.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">Setup</span></div><h3><a href="../mcp-setup-kit/">MCP Setup Kit</a></h3><p class="problem">Four free MCP servers for Claude Code — $0 per call, no hosted gateway.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article></div></section>
+</main>
+<footer><div class="wrap foot-grid"><div><p><strong>Priced Pain Finder</strong><br>Claude Code skills, priced by the pain they kill.<br>Every skill $9 one-time. Pay with USDT (TRC20).</p></div><div><p><a href="../../#skills">All skills</a><br><a href="../../#how-it-works">How buying works</a><br><a href="../../#faq">FAQ</a></p></div><div><p><a href="https://www.instagram.com/agent2027boutique" rel="noopener">Instagram: @agent2027boutique</a><br><span class="small">Questions or a payment hash? Send it by Instagram DM.</span></p></div></div><div class="wrap"><p class="small">All skills version 0.1.0, MIT licence. Prices inside the skills are snapshots read in November 2026 — verify current rates before relying on them. No skill guarantees a saving. This store makes no earnings claims.</p></div></footer>
+<div class="sticky-buy"><span class="sb-name">Vibe Code Security Audit</span><span class="sb-price">$9</span><a class="btn" href="#buy">Buy with USDT</a></div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

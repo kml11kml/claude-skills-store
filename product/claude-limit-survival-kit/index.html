@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Limit Survival Kit — Claude Code skill · $9 one-time · Priced Pain Finder</title>
+<meta name="description" content="You pay $20, $100, or $200 a month for Claude — and still get cut off by mid-afternoon, after as few as 15 to 20 exchanges. $9 one-time, pay with USDT (TRC20).">
+<link rel="canonical" href="https://kml11kml.github.io/claude-skills-store/product/claude-limit-survival-kit/">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Priced Pain Finder">
+<meta property="og:title" content="Claude Limit Survival Kit — $9 one-time">
+<meta property="og:description" content="Make your Claude subscription last the whole day.">
+<meta property="og:url" content="https://kml11kml.github.io/claude-skills-store/product/claude-limit-survival-kit/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Claude Limit Survival Kit — $9 one-time">
+<meta name="twitter:description" content="Make your Claude subscription last the whole day.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Claude Limit Survival Kit",
+  "description": "Make your Claude subscription last the whole day.",
+  "brand": {
+    "@type": "Brand",
+    "name": "Priced Pain Finder"
+  },
+  "category": "AI Workflow",
+  "url": "https://kml11kml.github.io/claude-skills-store/product/claude-limit-survival-kit/",
+  "version": "0.1.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": 9,
+    "availability": "https://schema.org/InStock",
+    "url": "https://kml11kml.github.io/claude-skills-store/product/claude-limit-survival-kit/",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}
+</script>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="has-sticky-buy">
+<header class="nav"><div class="wrap nav-inner"><a class="wordmark" href="../../"><span class="mark">$</span>Priced Pain <span>Finder</span></a><nav class="nav-links" aria-label="Main"><a href="../../#skills">Skills</a><a class="hide-sm" href="../../#how-it-works">How it works</a><a class="hide-sm" href="../../#faq">FAQ</a><a href="https://www.instagram.com/agent2027boutique" rel="noopener">Instagram</a><a class="btn nav-cta" href="#buy">Buy — $9</a></nav></div></header>
+<main class="wrap">
+<p class="breadcrumb"><a href="../../">Home</a> / <a href="../../#skills">Skills</a> / AI Workflow / Claude Limit Survival Kit</p>
+<div class="cover product-cover cover--m"><span class="cover-vendor">Claude Max</span><span class="cover-eyebrow">The bill that started it</span><span class="cover-amount">$200 / month</span><span class="cover-label">still rate-limited</span></div>
+<div class="product-head">
+<div>
+<span class="eyebrow">Claude Code skill</span>
+<h1>Claude Limit Survival Kit</h1>
+<p class="lede" style="font-size:19px;color:var(--muted)">Make your Claude subscription last the whole day.</p>
+<div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">AI Workflow</span><span class="tag tag-new">New</span></div>
+</div>
+<aside class="buy-box" aria-label="Buy this skill"><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · no subscription</span></div><p class="small muted">Claude Code skill · v0.1.0 · MIT licence</p><a class="btn" href="#buy">Buy with USDT — $9</a><p class="small"><strong>What you get:</strong> SKILL.md, scripts, skill.yaml, LICENSE. Download link delivered after payment is verified.</p><p class="small muted">No card checkout. No account needed. Payment is a manual USDT transfer — see the steps below.</p></aside>
+</div>
+
+<section class="reveal"><h2>The problem</h2><p>You pay $20, $100, or $200 a month for Claude — and still get cut off by mid-afternoon. Pro is $20/month, Max is $100/month (5x) and $200/month (20x), and paying subscribers report hitting usage limits “well before what Anthropic’s pricing pages imply”, cut off “after as few as 15 to 20 exchanges”, “starting a work session in the morning and hitting a usage wall by mid-afternoon”. One user bought a THIRD $200 Max plan — $600/month — and instantly hit rate limits anyway. Another report: “Rate limited at 70% usage while dashboard shows capacity available.” Max ($100) was reported to produce SHORTER output than Pro ($20). A lawsuit has been filed against Anthropic over Max plan limits.</p></section>
+
+<section class="reveal"><h2>What it does</h2><ul class="checklist"><li>Plans the day before you open Claude Code — size each task (small ~3, medium ~8, large ~20 messages), run the planner, and only start when the plan fits a conservative daily budget (Pro 30, Max 5x 75, Max 20x 150 messages — planning heuristics, not published limits).</li><li>Shrinks an over-budget plan first — defer a whole task, split a large one, downgrade Opus to Sonnet, turn exploration into targeted reads, batch small questions into one message.</li><li>Routes every task to the cheapest model that can do it — Haiku for summaries, searches and quick questions; Sonnet as the default workhorse; Opus only for the single hardest reasoning step of a large task.</li><li>Checkpoints every 15 minutes — progress, decisions and the single next step go into session-state.md, so a limit-hit, a compaction, or a crashed session loses nothing.</li><li>Keeps context lean — never paste a whole repo, never re-paste what is already in a file, one context per task, summarise finished work instead of accumulating it.</li><li>Recovers from a limit-hit — save the state file first, stop starting new work, defer what remains, and resume in a fresh session from the state file alone.</li><li>Runs anywhere — the planner is stdlib-only Python 3, no API key, no account, no network.</li></ul></section>
+
+<section class="reveal"><h2>What&rsquo;s inside</h2><ul class="checklist"><li>SKILL.md — the full skill: day planning, model routing, 15-minute checkpoints, lean context, limit-hit recovery.</li><li>scripts/limit_plan.py — stdlib-only Python 3 day planner. No network, no credentials; exits 1 when the plan exceeds the budget.</li><li>examples/day-plan.json — a realistic 6-task day on Claude Max 5x ($100/month).</li><li>skill.yaml — skill metadata (name, version 0.1.0, description).</li><li>README.md — product page text with worked examples.</li><li>LICENSE — MIT.</li></ul>
+<p class="small muted">Stdlib-only Python. No network, no credentials. Install: copy the folder into <code class="inline">~/.claude/skills/</code> and ask Claude Code to use it.</p></section>
+
+<section class="reveal"><h2>Worked example &mdash; real output</h2><p class="example">A realistic 6-task day on Claude Max 5x ($100/month) — fix a login redirect bug, add a CSV export, summarise support tickets, refactor a billing helper, review pricing-page copy, write tests for the export. The planner estimates 62 messages against a 75-message conservative budget: 13 messages of margin, the day fits. The same plan on Pro tells a different story: 62 messages against a 30-message budget, exceeding it by 32 — the planner warns and exits 1, so you cut, defer or shrink something before you start, instead of the wall telling you at 3pm with nothing finished.</p>
+<p class="small muted">This is the output of the included script on the stated inputs, not a promise for your setup. Your numbers will differ; the skill prices yours.</p></section>
+
+<section class="reveal"><h2>Honest limits</h2><ul class="limits"><li>This skill cannot raise, bypass, or evade any Anthropic limit. It cannot see your real usage, your remaining quota, or when the next reset happens — it has no connection to Anthropic and no access to your account.</li><li>The budgets (Pro 30 / Max 5x 75 / Max 20x 150 messages per day) are conservative planning heuristics, not real limits: Anthropic publishes no fixed message count, and the real cap varies with message length, model, and demand.</li><li>A plan that fits the heuristic budget can still hit the real wall — the checkpoint habit is what protects you when it does.</li><li>The message estimates are rough: a “medium” task can turn into 20 messages if the bug is subtle, so when a task runs long, checkpoint, re-cut the plan, and defer something.</li><li>The reports above show $600/month of Max subscriptions still hitting rate limits — this skill helps you spend whatever quota you have more carefully; it cannot guarantee any amount of usable work per day.</li></ul></section>
+
+<section id="buy" class="reveal"><h2>Buy with USDT</h2><p>There is no card checkout on this store. Buying is a manual transfer, in four steps:</p><ol class="buy-steps"><li><strong>Send 9 USDT (TRC20)</strong> to this wallet address:</li></ol><div class="wallet"><code>TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez</code><button type="button" data-copy="TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez">Copy address</button></div><ol class="buy-steps" start="2"><li><strong>Send the transaction hash</strong> by Instagram DM to <a href="https://www.instagram.com/agent2027boutique" rel="noopener">@agent2027boutique</a>.</li><li><strong>We verify the hash on-chain</strong> (Tron network, TRC20).</li><li><strong>The download link is sent back</strong> to you in the same Instagram DM.</li></ol><p class="small muted">Send exactly 9 USDT on the TRC20 network. Sending on the wrong network, or a different amount, cannot be verified the same way — double-check the address before you send. Once the download link has been delivered, the sale is final: it is a digital file, so it cannot be returned.</p></section>
+
+<section class="reveal"><h2>You may also need</h2><div class="grid related"><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">billing</span></div><h3><a href="../anthropic-api-bill-guard/">Anthropic API Bill Guard</a></h3><p class="problem">Stop a stray API key billing your Max plan.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">billing</span></div><h3><a href="../openai-api-bill-guard/">OpenAI API Bill Guard</a></h3><p class="problem">Stop a $5 account becoming a $9,152 bill.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">cost-guard</span></div><h3><a href="../copilot-credit-guard/">Copilot Credit Guard</a></h3><p class="problem">Stop burning your GitHub Copilot allowance.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article></div></section>
+</main>
+<footer><div class="wrap foot-grid"><div><p><strong>Priced Pain Finder</strong><br>Claude Code skills, priced by the pain they kill.<br>Every skill $9 one-time. Pay with USDT (TRC20).</p></div><div><p><a href="../../#skills">All skills</a><br><a href="../../#how-it-works">How buying works</a><br><a href="../../#faq">FAQ</a></p></div><div><p><a href="https://www.instagram.com/agent2027boutique" rel="noopener">Instagram: @agent2027boutique</a><br><span class="small">Questions or a payment hash? Send it by Instagram DM.</span></p></div></div><div class="wrap"><p class="small">All skills version 0.1.0, MIT licence. Prices inside the skills are snapshots read in November–December 2026 — verify current rates before relying on them. No skill guarantees a saving. This store makes no earnings claims.</p></div></footer>
+<div class="sticky-buy"><span class="sb-name">Claude Limit Survival Kit</span><span class="sb-price">$9</span><a class="btn" href="#buy">Buy with USDT</a></div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

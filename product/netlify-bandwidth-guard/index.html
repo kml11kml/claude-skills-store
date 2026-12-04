@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netlify Bandwidth Guard — Claude Code skill · $9 one-time · Priced Pain Finder</title>
+<meta name="description" content="In February 2024 a developer&#x27;s free Netlify site had a single 3.44 MB audio file; bots downloaded it 51+ million times over four days, about 190 TB… $9 one-time, pay with USDT (TRC20).">
+<link rel="canonical" href="https://kml11kml.github.io/claude-skills-store/product/netlify-bandwidth-guard/">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Priced Pain Finder">
+<meta property="og:title" content="Netlify Bandwidth Guard — $9 one-time">
+<meta property="og:description" content="Stop one file turning into a $104,500 invoice.">
+<meta property="og:url" content="https://kml11kml.github.io/claude-skills-store/product/netlify-bandwidth-guard/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Netlify Bandwidth Guard — $9 one-time">
+<meta name="twitter:description" content="Stop one file turning into a $104,500 invoice.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Netlify Bandwidth Guard",
+  "description": "Stop one file turning into a $104,500 invoice.",
+  "brand": {
+    "@type": "Brand",
+    "name": "Priced Pain Finder"
+  },
+  "category": "Billing",
+  "url": "https://kml11kml.github.io/claude-skills-store/product/netlify-bandwidth-guard/",
+  "version": "0.1.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": 9,
+    "availability": "https://schema.org/InStock",
+    "url": "https://kml11kml.github.io/claude-skills-store/product/netlify-bandwidth-guard/",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}
+</script>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="has-sticky-buy">
+<header class="nav"><div class="wrap nav-inner"><a class="wordmark" href="../../"><span class="mark">$</span>Priced Pain <span>Finder</span></a><nav class="nav-links" aria-label="Main"><a href="../../#skills">Skills</a><a class="hide-sm" href="../../#how-it-works">How it works</a><a class="hide-sm" href="../../#faq">FAQ</a><a href="https://www.instagram.com/agent2027boutique" rel="noopener">Instagram</a><a class="btn nav-cta" href="#buy">Buy — $9</a></nav></div></header>
+<main class="wrap">
+<p class="breadcrumb"><a href="../../">Home</a> / <a href="../../#skills">Skills</a> / Billing / Netlify Bandwidth Guard</p>
+<div class="cover product-cover cover--d"><span class="cover-vendor">Netlify</span><span class="cover-eyebrow">The bill that started it</span><span class="cover-amount">$104,500</span><span class="cover-label">one 3.44 MB file, downloaded 51 million times</span></div>
+<div class="product-head">
+<div>
+<span class="eyebrow">Claude Code skill</span>
+<h1>Netlify Bandwidth Guard</h1>
+<p class="lede" style="font-size:19px;color:var(--muted)">Stop one file turning into a $104,500 invoice.</p>
+<div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">Billing</span><span class="tag tag-new">New</span></div>
+</div>
+<aside class="buy-box" aria-label="Buy this skill"><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · no subscription</span></div><p class="small muted">Claude Code skill · v0.1.0 · MIT licence</p><a class="btn" href="#buy">Buy with USDT — $9</a><p class="small"><strong>What you get:</strong> SKILL.md, scripts, skill.yaml, LICENSE. Download link delivered after payment is verified.</p><p class="small muted">No card checkout. No account needed. Payment is a manual USDT transfer — see the steps below.</p></aside>
+</div>
+
+<section class="reveal"><h2>The problem</h2><p>In February 2024 a developer&#x27;s free Netlify site had a single 3.44 MB audio file; bots downloaded it 51+ million times over four days, about 190 TB of bandwidth in total, and the invoice reached $104,500 at $55 per 100 GB overage. Netlify&#x27;s CEO said the company reached out and the bill was forgiven — but on the same Hacker News thread, Netlify offered to discount the bill to 5%, which still meant paying $5,000. New pricing (from September 4, 2025) does not remove the risk: new accounts run on credits, bandwidth costs 20 credits/GB, and a 1 TB viral spike burns ~20,000 credits, turning a $20 Pro plan into a bill over $100.</p></section>
+
+<section class="reveal"><h2>What it does</h2><ul class="checklist"><li>Audits your site&#x27;s asset inventory by GB per month from a real CSV of your files.</li><li>Flags the bait: files over 1 MB with over 10,000 requests a month.</li><li>Projects the monthly bill under both legacy pricing ($55 per 100 GB) and credit pricing (20 credits per GB).</li><li>Runs a bot-multiplier worst case (requests ×10).</li><li>Gives the fixes in payoff order: put Cloudflare in front, move big files to object storage, enable Netlify bot protection and rate limiting, set spend alerts and auto-recharge limits.</li></ul></section>
+
+<section class="reveal"><h2>What&rsquo;s inside</h2><ul class="checklist"><li>SKILL.md — the full skill: billing rules (legacy vs credits), asset audit, worst-case run, fixes.</li><li>scripts/netlify_bandwidth_guard.py — stdlib-only Python 3 bandwidth projector.</li><li>examples/assets-example.csv — a 7-asset example inventory modelled on the February 2024 case.</li><li>skill.yaml — skill metadata (name, version 0.1.0, description).</li><li>README.md — product page text with worked examples.</li><li>LICENSE — MIT.</li></ul>
+<p class="small muted">Stdlib-only Python. No network, no credentials. Install: copy the folder into <code class="inline">~/.claude/skills/</code> and ask Claude Code to use it.</p></section>
+
+<section class="reveal"><h2>Worked example &mdash; real output</h2><p class="example">A fixture modelled on the February 2024 case: one 3.44 MB audio file at 51 million requests is 92.9% of all bandwidth, with a projected legacy bill of $103,821.30 — the same order of magnitude as the reported $104,500 invoice — and a ×10 bot-multiplier worst case over $1 million.</p>
+<p class="small muted">This is the output of the included script on the stated inputs, not a promise for your setup. Your numbers will differ; the skill prices yours.</p></section>
+
+<section class="reveal"><h2>Honest limits</h2><ul class="limits"><li>The skill prices usage from a CSV you export or build; it cannot see your Netlify dashboard or plan.</li><li>The $104,500 invoice is the reported figure for ~190 TB of total traffic; the audio file alone computes to roughly $96,500 at the legacy rate.</li><li>Credit-pricing figures come from secondary pricing comparisons, and the $0.01-per-credit default is an assumption — pass your own credit price from your billing page.</li><li>It does not guarantee any saving.</li></ul></section>
+
+<section id="buy" class="reveal"><h2>Buy with USDT</h2><p>There is no card checkout on this store. Buying is a manual transfer, in four steps:</p><ol class="buy-steps"><li><strong>Send 9 USDT (TRC20)</strong> to this wallet address:</li></ol><div class="wallet"><code>TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez</code><button type="button" data-copy="TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez">Copy address</button></div><ol class="buy-steps" start="2"><li><strong>Send the transaction hash</strong> by Instagram DM to <a href="https://www.instagram.com/agent2027boutique" rel="noopener">@agent2027boutique</a>.</li><li><strong>We verify the hash on-chain</strong> (Tron network, TRC20).</li><li><strong>The download link is sent back</strong> to you in the same Instagram DM.</li></ol><p class="small muted">Send exactly 9 USDT on the TRC20 network. Sending on the wrong network, or a different amount, cannot be verified the same way — double-check the address before you send. Once the download link has been delivered, the sale is final: it is a digital file, so it cannot be returned.</p></section>
+
+<section class="reveal"><h2>You may also need</h2><div class="grid related"><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">Billing</span></div><h3><a href="../vercel-bill-guard/">Vercel Bill Guard</a></h3><p class="problem">Stop your $20 Pro plan becoming a $602 bill.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">Billing</span></div><h3><a href="../cloudflare-bill-guard/">Cloudflare Bill Guard</a></h3><p class="problem">Stop your $5 Workers plan becoming a $2,129 invoice.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">Cost guard</span></div><h3><a href="../firebase-bill-guard/">Firebase Bill Guard</a></h3><p class="problem">Stop Firestore reads turning into a $30,000 bill.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article></div></section>
+</main>
+<footer><div class="wrap foot-grid"><div><p><strong>Priced Pain Finder</strong><br>Claude Code skills, priced by the pain they kill.<br>Every skill $9 one-time. Pay with USDT (TRC20).</p></div><div><p><a href="../../#skills">All skills</a><br><a href="../../#how-it-works">How buying works</a><br><a href="../../#faq">FAQ</a></p></div><div><p><a href="https://www.instagram.com/agent2027boutique" rel="noopener">Instagram: @agent2027boutique</a><br><span class="small">Questions or a payment hash? Send it by Instagram DM.</span></p></div></div><div class="wrap"><p class="small">All skills version 0.1.0, MIT licence. Prices inside the skills are snapshots read in November 2026 — verify current rates before relying on them. No skill guarantees a saving. This store makes no earnings claims.</p></div></footer>
+<div class="sticky-buy"><span class="sb-name">Netlify Bandwidth Guard</span><span class="sb-price">$9</span><a class="btn" href="#buy">Buy with USDT</a></div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

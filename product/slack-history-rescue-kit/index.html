@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slack History Rescue Kit — Claude Code skill · $9 one-time · Priced Pain Finder</title>
+<meta name="description" content="Slack's free plan only shows the last 90 days of messages and files — and data older than a year is deleted for good. $9 one-time, pay with USDT (TRC20).">
+<link rel="canonical" href="https://kml11kml.github.io/claude-skills-store/product/slack-history-rescue-kit/">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Priced Pain Finder">
+<meta property="og:title" content="Slack History Rescue Kit — $9 one-time">
+<meta property="og:description" content="Archive your Slack history before the 90-day wall deletes it.">
+<meta property="og:url" content="https://kml11kml.github.io/claude-skills-store/product/slack-history-rescue-kit/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Slack History Rescue Kit — $9 one-time">
+<meta name="twitter:description" content="Archive your Slack history before the 90-day wall deletes it.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Slack History Rescue Kit",
+  "description": "Archive your Slack history before the 90-day wall deletes it.",
+  "brand": {
+    "@type": "Brand",
+    "name": "Priced Pain Finder"
+  },
+  "category": "Productivity",
+  "url": "https://kml11kml.github.io/claude-skills-store/product/slack-history-rescue-kit/",
+  "version": "0.1.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": 9,
+    "availability": "https://schema.org/InStock",
+    "url": "https://kml11kml.github.io/claude-skills-store/product/slack-history-rescue-kit/",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}
+</script>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="has-sticky-buy">
+<header class="nav"><div class="wrap nav-inner"><a class="wordmark" href="../../"><span class="mark">$</span>Priced Pain <span>Finder</span></a><nav class="nav-links" aria-label="Main"><a href="../../#skills">Skills</a><a class="hide-sm" href="../../#how-it-works">How it works</a><a class="hide-sm" href="../../#faq">FAQ</a><a href="https://www.instagram.com/agent2027boutique" rel="noopener">Instagram</a><a class="btn nav-cta" href="#buy">Buy — $9</a></nav></div></header>
+<main class="wrap">
+<p class="breadcrumb"><a href="../../">Home</a> / <a href="../../#skills">Skills</a> / Productivity / Slack History Rescue Kit</p>
+<div class="cover product-cover cover--n"><span class="cover-vendor">Slack Pro</span><span class="cover-eyebrow">The bill that started it</span><span class="cover-amount">$8.75 / user / month</span><span class="cover-label">$2,100 a year for 20 people</span></div>
+<div class="product-head">
+<div>
+<span class="eyebrow">Claude Code skill</span>
+<h1>Slack History Rescue Kit</h1>
+<p class="lede" style="font-size:19px;color:var(--muted)">Archive your Slack history before the 90-day wall deletes it.</p>
+<div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">Productivity</span><span class="tag tag-new">New</span></div>
+</div>
+<aside class="buy-box" aria-label="Buy this skill"><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · no subscription</span></div><p class="small muted">Claude Code skill · v0.1.0 · MIT licence</p><a class="btn" href="#buy">Buy with USDT — $9</a><p class="small"><strong>What you get:</strong> SKILL.md, scripts, skill.yaml, LICENSE. Download link delivered after payment is verified.</p><p class="small muted">No card checkout. No account needed. Payment is a manual USDT transfer — see the steps below.</p></aside>
+</div>
+
+<section class="reveal"><h2>The problem</h2><p>Slack’s free plan only shows the last 90 days of messages and files — and data older than a year is deleted for good. Pro costs $8.75/user/month, which is $2,100/year for a 20-person team, “or your memory starts expiring”. And paying later does not help: “A team that deleted them after 90 days cannot recover them by paying.” Free exports cover public channels only — private channels and DMs do not export on Free or Pro. Workarounds exist, but only before expiry: Slackdump archives your own messages without admin rights — it works on history that still exists, not on history already deleted.</p></section>
+
+<section class="reveal"><h2>What it does</h2><ul class="checklist"><li>Runs a weekly archive routine — export your public channels (Slack’s own export, or the API) and archive them before the 90-day wall. The skill walks through which source fits your workspace and what each one covers.</li><li>Builds a local searchable archive — a SQLite database with channels, users, and messages tables, deduped by message timestamp so weekly re-runs never double-count. The database is yours: no subscription, no cloud, no vendor lock-in.</li><li>Reports what expires next — per-channel counts, oldest and newest dates, and every message older than 80 days flagged “expiring soon”, so you see the loss coming two weeks before Slack deletes it from search.</li><li>Lets you look up anything — old decisions, links, and files by keyword, channel, or date, with plain SQL you can run from the terminal.</li><li>Runs anywhere — the archiver is stdlib-only Python 3, no API key, no account, no network. Archive an export from the terminal without Claude Code at all.</li></ul></section>
+
+<section class="reveal"><h2>What&rsquo;s inside</h2><ul class="checklist"><li>SKILL.md — the full skill: export sources, the weekly archive routine, the expiring-soon report, lookup flow.</li><li>scripts/slack_archive.py — stdlib-only Python 3 archiver. No network, no credentials; reads export files you supply.</li><li>examples/sample-export/ — a synthetic Slack export: channels.json plus 2 channels (#general, #product) holding 10 messages spanning 100 days, including one message 95 days old and a deliberate duplicate.</li><li>examples/expected-output.txt — the full run log of the demo archive, so you can reproduce it yourself.</li><li>skill.yaml — skill metadata (name, version 0.1.0, description).</li><li>README.md — product page text with worked examples.</li><li>LICENSE — MIT.</li></ul>
+<p class="small muted">Stdlib-only Python. No network, no credentials. Install: copy the folder into <code class="inline">~/.claude/skills/</code> and ask Claude Code to use it.</p></section>
+
+<section class="reveal"><h2>Worked example &mdash; real output</h2><p class="example">The fixture export (2 channels, 10 messages spanning 100 days) archives as: 10 seen, 9 new archived, 1 duplicate skipped. Three messages in #general — a launch-date decision, a pricing link, a vendor-renewal reminder quoting $4,800/year — were under two weeks from vanishing; the archive caught them. Re-running on the same export proves the dedupe: 10 seen, 0 new, 10 duplicates skipped. And the lookup works: searching the archive for “SOC 2” finds the customer’s request from 2026-12-02 in #product.</p>
+<p class="small muted">This is the output of the included script on the stated inputs, not a promise for your setup. Your numbers will differ; the skill prices yours.</p></section>
+
+<section class="reveal"><h2>Honest limits</h2><ul class="limits"><li>This skill cannot recover messages Slack has already deleted. If a message is past the 90-day window on the free plan, or past a year (when Slack deletes it for good), no tool here — and no payment to Slack — brings it back. Archive first, then relax.</li><li>Free exports cover public channels only; private channels and DMs do not export on Free or Pro, and a full export of those needs Slack’s approved application process (compliance export, Business+ plans).</li><li>Archiving other people’s DMs without their consent may breach Slack’s policies and your workplace rules — archive only channels you own or have permission for.</li><li>The archive is only as fresh as the last run, so run it weekly and back up the database somewhere the team controls.</li><li>The script stores message text as-is; it does not download file attachments, only the message that references them. No Slack account, token, or API call is included — the script reads export files you supply.</li></ul></section>
+
+<section id="buy" class="reveal"><h2>Buy with USDT</h2><p>There is no card checkout on this store. Buying is a manual transfer, in four steps:</p><ol class="buy-steps"><li><strong>Send 9 USDT (TRC20)</strong> to this wallet address:</li></ol><div class="wallet"><code>TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez</code><button type="button" data-copy="TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez">Copy address</button></div><ol class="buy-steps" start="2"><li><strong>Send the transaction hash</strong> by Instagram DM to <a href="https://www.instagram.com/agent2027boutique" rel="noopener">@agent2027boutique</a>.</li><li><strong>We verify the hash on-chain</strong> (Tron network, TRC20).</li><li><strong>The download link is sent back</strong> to you in the same Instagram DM.</li></ol><p class="small muted">Send exactly 9 USDT on the TRC20 network. Sending on the wrong network, or a different amount, cannot be verified the same way — double-check the address before you send. Once the download link has been delivered, the sale is final: it is a digital file, so it cannot be returned.</p></section>
+
+<section class="reveal"><h2>You may also need</h2><div class="grid related"><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">productivity</span></div><h3><a href="../meeting-notes-kit/">Meeting Notes Kit</a></h3><p class="problem">Clean meeting notes from any transcript — no $45/month bot.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">migration</span></div><h3><a href="../notion-exit-kit/">Notion Exit Kit</a></h3><p class="problem">Leave Notion without losing your databases.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">productivity</span></div><h3><a href="../airtable-record-rescue-kit/">Airtable Record Rescue Kit</a></h3><p class="problem">Stay under the record cap without paying for the next tier.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article></div></section>
+</main>
+<footer><div class="wrap foot-grid"><div><p><strong>Priced Pain Finder</strong><br>Claude Code skills, priced by the pain they kill.<br>Every skill $9 one-time. Pay with USDT (TRC20).</p></div><div><p><a href="../../#skills">All skills</a><br><a href="../../#how-it-works">How buying works</a><br><a href="../../#faq">FAQ</a></p></div><div><p><a href="https://www.instagram.com/agent2027boutique" rel="noopener">Instagram: @agent2027boutique</a><br><span class="small">Questions or a payment hash? Send it by Instagram DM.</span></p></div></div><div class="wrap"><p class="small">All skills version 0.1.0, MIT licence. Prices inside the skills are snapshots read in November–December 2026 — verify current rates before relying on them. No skill guarantees a saving. This store makes no earnings claims.</p></div></footer>
+<div class="sticky-buy"><span class="sb-name">Slack History Rescue Kit</span><span class="sb-price">$9</span><a class="btn" href="#buy">Buy with USDT</a></div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

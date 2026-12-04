@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>v0 Credit Guard — Claude Code skill · $9 one-time · Priced Pain Finder</title>
+<meta name="description" content="Stop v0 burning your credits on failed fixes. Every v0 message is billed by the token, and a failed fix costs as much as a good one. Chat history and your source files count as… $9 one-time, pay with USDT (TRC20).">
+<link rel="canonical" href="https://kml11kml.github.io/claude-skills-store/product/v0-credit-guard/">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Priced Pain Finder">
+<meta property="og:title" content="v0 Credit Guard — $9 one-time">
+<meta property="og:description" content="Stop v0 burning your credits on failed fixes.">
+<meta property="og:url" content="https://kml11kml.github.io/claude-skills-store/product/v0-credit-guard/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="v0 Credit Guard — $9 one-time">
+<meta name="twitter:description" content="Stop v0 burning your credits on failed fixes.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "v0 Credit Guard",
+  "description": "Stop v0 burning your credits on failed fixes.",
+  "brand": {
+    "@type": "Brand",
+    "name": "Priced Pain Finder"
+  },
+  "category": "Cost guard",
+  "url": "https://kml11kml.github.io/claude-skills-store/product/v0-credit-guard/",
+  "version": "0.1.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": 9,
+    "availability": "https://schema.org/InStock",
+    "url": "https://kml11kml.github.io/claude-skills-store/product/v0-credit-guard/",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}
+</script>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="has-sticky-buy">
+<header class="nav"><div class="wrap nav-inner"><a class="wordmark" href="../../"><span class="mark">$</span>Priced Pain <span>Finder</span></a><nav class="nav-links" aria-label="Main"><a href="../../#skills">Skills</a><a class="hide-sm" href="../../#how-it-works">How it works</a><a class="hide-sm" href="../../#faq">FAQ</a><a href="https://www.instagram.com/agent2027boutique" rel="noopener">Instagram</a><a class="btn nav-cta" href="#buy">Buy — $9</a></nav></div></header>
+<main class="wrap">
+<p class="breadcrumb"><a href="../../">Home</a> / <a href="../../#skills">Skills</a> / Cost guard / v0 Credit Guard</p>
+<div class="cover product-cover cover--e"><span class="cover-vendor">v0</span><span class="cover-eyebrow">The bill that started it</span><span class="cover-amount">$40</span><span class="cover-label">burned through in a single day</span></div>
+<div class="product-head">
+<div>
+<span class="eyebrow">Claude Code skill</span>
+<h1>v0 Credit Guard</h1>
+<p class="lede" style="font-size:19px;color:var(--muted)">Stop v0 burning your credits on failed fixes.</p>
+<div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">Cost guard</span><span class="tag">v0.1.0</span><span class="tag">MIT licence</span></div>
+</div>
+<aside class="buy-box" aria-label="Buy this skill"><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · no subscription</span></div><p class="small muted">Claude Code skill · v0.1.0 · MIT licence</p><a class="btn" href="#buy">Buy with USDT — $9</a><p class="small"><strong>What you get:</strong> SKILL.md, scripts, skill.yaml, LICENSE. Download link delivered after payment is verified.</p><p class="small muted">No card checkout. No account needed. Payment is a manual USDT transfer — see the steps below.</p></aside>
+</div>
+
+<section class="reveal"><h2>The problem</h2><p>Every v0 message is billed by the token, and a failed fix costs as much as a good one. Chat history and your source files count as input, so a long project costs more per message. Users report they “burned through $40 in a single day”, that “token consumption has hit the roof (9 dollars in 10 mts)”, and that clicking “fix issue” over and over means the system “fails over and over, but succeeds at emptying my credit.” In January 2026, users reported generations that cost about $1 rising to about $4. v0&#x27;s Trustpilot page scores 1.9 out of 5 from 30 reviews, 81% of them one star.</p></section>
+
+<section class="reveal"><h2>What it does</h2><ul class="checklist"><li>Audits a v0 usage CSV by project — total credits and cost, average cost per message, priced from the export&#x27;s own cost column, never a guessed price.</li><li>Prices the fix-loop tax — failed and regenerated messages listed one by one, with their share of spend, so you see what “fix it” really cost.</li><li>Names the most expensive single messages — so one broad “redesign everything” prompt is obvious at a glance.</li><li>Measures per-message cost growth — first 5 vs last 5 messages with input tokens side by side, so the long-chat penalty is a number, not a feeling.</li><li>Projects month-end spend from the run-rate against the Plus $30 monthly credit allowance, plus the $2/day Plus login credits — and teaches the prompt discipline that stops the burn.</li></ul></section>
+
+<section class="reveal"><h2>What&rsquo;s inside</h2><ul class="checklist"><li>SKILL.md — the full skill: project audit, fix-loop tax, most expensive messages, cost-growth check, monthly routine.</li><li>scripts/v0_credit_guard.py — stdlib-only Python 3 usage auditor.</li><li>examples/usage-example.csv — a week&#x27;s example usage (example data, not a real account).</li><li>skill.yaml — skill metadata (name, version 0.1.0, description).</li><li>README.md — product page text with worked examples.</li><li>LICENSE — MIT.</li></ul>
+<p class="small muted">Stdlib-only Python. No network, no credentials. Install: copy the folder into <code class="inline">~/.claude/skills/</code> and ask Claude Code to use it.</p></section>
+
+<section class="reveal"><h2>Worked example &mdash; real output</h2><p class="example">Example data (the fixture in examples/usage-example.csv, not a real account): one week, 14 messages, $34.47 — a 6-message failed fix loop costing $12.12 (35.2% of spend), one broad message costing $9.00, and per-message cost up 361% as the chat got longer. Projected month: $147.73 on a $30 Plus allowance — $117.73 over.</p>
+<p class="small muted">This is the output of the included script on the stated inputs, not a promise for your setup. Your numbers will differ; the skill prices yours.</p></section>
+
+<section class="reveal"><h2>Honest limits</h2><ul class="limits"><li>The skill audits a usage export you build from your v0 account. It cannot see your real-time balance, your remaining credits, or your plan — check v0 Settings before paying for anything.</li><li>Prices are v0&#x27;s published prices as checked November 18, 2026 (Free 7 messages/day + one-time $5 credit; Plus $30/user/month with $30 credits + $2/day login credits; Business $100/user/month); verify at v0.app/pricing.</li><li>The script prices the export&#x27;s own cost column — it does not know v0&#x27;s per-token rates and does not re-price usage from token counts.</li><li>The per-message cost growth check compares the first 5 and last 5 messages in file order, so keep the file in the order the messages were sent, and it needs at least 10 messages.</li><li>This skill reduces surprise credit burn. It does not guarantee any saving, it never executes a payment, and it never changes your v0 plan, credits, or settings.</li></ul></section>
+
+<section id="buy" class="reveal"><h2>Buy with USDT</h2><p>There is no card checkout on this store. Buying is a manual transfer, in four steps:</p><ol class="buy-steps"><li><strong>Send 9 USDT (TRC20)</strong> to this wallet address:</li></ol><div class="wallet"><code>TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez</code><button type="button" data-copy="TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez">Copy address</button></div><ol class="buy-steps" start="2"><li><strong>Send the transaction hash</strong> by Instagram DM to <a href="https://www.instagram.com/agent2027boutique" rel="noopener">@agent2027boutique</a>.</li><li><strong>We verify the hash on-chain</strong> (Tron network, TRC20).</li><li><strong>The download link is sent back</strong> to you in the same Instagram DM.</li></ol><p class="small muted">Send exactly 9 USDT on the TRC20 network. Sending on the wrong network, or a different amount, cannot be verified the same way — double-check the address before you send. Once the download link has been delivered, the sale is final: it is a digital file, so it cannot be returned.</p></section>
+
+<section class="reveal"><h2>You may also need</h2><div class="grid related"><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">Cost guard</span></div><h3><a href="../elevenlabs-credit-guard/">ElevenLabs Credit Guard</a></h3><p class="problem">Stop voice credits evaporating on discarded generations.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">Cost guard</span></div><h3><a href="../descript-credit-guard/">Descript Credit Guard</a></h3><p class="problem">Stop a month&#x27;s AI credits vanishing in 15 minutes.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">Cost guard</span></div><h3><a href="../zapier-task-guard/">Zapier Task Guard</a></h3><p class="problem">Stop one workflow burning 400 tasks a week.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article></div></section>
+</main>
+<footer><div class="wrap foot-grid"><div><p><strong>Priced Pain Finder</strong><br>Claude Code skills, priced by the pain they kill.<br>Every skill $9 one-time. Pay with USDT (TRC20).</p></div><div><p><a href="../../#skills">All skills</a><br><a href="../../#how-it-works">How buying works</a><br><a href="../../#faq">FAQ</a></p></div><div><p><a href="https://www.instagram.com/agent2027boutique" rel="noopener">Instagram: @agent2027boutique</a><br><span class="small">Questions or a payment hash? Send it by Instagram DM.</span></p></div></div><div class="wrap"><p class="small">All skills version 0.1.0, MIT licence. Prices inside the skills are snapshots read in November 2026 — verify current rates before relying on them. No skill guarantees a saving. This store makes no earnings claims.</p></div></footer>
+<div class="sticky-buy"><span class="sb-name">v0 Credit Guard</span><span class="sb-price">$9</span><a class="btn" href="#buy">Buy with USDT</a></div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

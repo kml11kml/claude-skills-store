@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PR Review Filter Kit — Claude Code skill · $9 one-time · Priced Pain Finder</title>
+<meta name="description" content="CodeRabbit costs $12–30 per developer per month — and a long test found a large PR gets 20 comments or more even on clean code. $9 one-time, pay with USDT (TRC20).">
+<link rel="canonical" href="https://kml11kml.github.io/claude-skills-store/product/pr-review-filter-kit/">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Priced Pain Finder">
+<meta property="og:title" content="PR Review Filter Kit — $9 one-time">
+<meta property="og:description" content="Signal-only code review, max 5 findings per PR.">
+<meta property="og:url" content="https://kml11kml.github.io/claude-skills-store/product/pr-review-filter-kit/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PR Review Filter Kit — $9 one-time">
+<meta name="twitter:description" content="Signal-only code review, max 5 findings per PR.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "PR Review Filter Kit",
+  "description": "Signal-only code review, max 5 findings per PR.",
+  "brand": {
+    "@type": "Brand",
+    "name": "Priced Pain Finder"
+  },
+  "category": "Dev Tools",
+  "url": "https://kml11kml.github.io/claude-skills-store/product/pr-review-filter-kit/",
+  "version": "0.1.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": 9,
+    "availability": "https://schema.org/InStock",
+    "url": "https://kml11kml.github.io/claude-skills-store/product/pr-review-filter-kit/",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}
+</script>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="has-sticky-buy">
+<header class="nav"><div class="wrap nav-inner"><a class="wordmark" href="../../"><span class="mark">$</span>Priced Pain <span>Finder</span></a><nav class="nav-links" aria-label="Main"><a href="../../#skills">Skills</a><a class="hide-sm" href="../../#how-it-works">How it works</a><a class="hide-sm" href="../../#faq">FAQ</a><a href="https://www.instagram.com/agent2027boutique" rel="noopener">Instagram</a><a class="btn nav-cta" href="#buy">Buy — $9</a></nav></div></header>
+<main class="wrap">
+<p class="breadcrumb"><a href="../../">Home</a> / <a href="../../#skills">Skills</a> / Dev Tools / PR Review Filter Kit</p>
+<div class="cover product-cover cover--l"><span class="cover-vendor">CodeRabbit</span><span class="cover-eyebrow">The bill that started it</span><span class="cover-amount">$12–30 / dev / month</span><span class="cover-label">20+ noise comments per PR</span></div>
+<div class="product-head">
+<div>
+<span class="eyebrow">Claude Code skill</span>
+<h1>PR Review Filter Kit</h1>
+<p class="lede" style="font-size:19px;color:var(--muted)">Signal-only code review, max 5 findings per PR.</p>
+<div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">Dev Tools</span><span class="tag tag-new">New</span></div>
+</div>
+<aside class="buy-box" aria-label="Buy this skill"><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · no subscription</span></div><p class="small muted">Claude Code skill · v0.1.0 · MIT licence</p><a class="btn" href="#buy">Buy with USDT — $9</a><p class="small"><strong>What you get:</strong> SKILL.md, scripts, skill.yaml, LICENSE. Download link delivered after payment is verified.</p><p class="small muted">No card checkout. No account needed. Payment is a manual USDT transfer — see the steps below.</p></aside>
+</div>
+
+<section class="reveal"><h2>The problem</h2><p>CodeRabbit costs $12/month (Lite) to about €20/dev/month (Pro), and users report a flat “$30/mo/dev”. A long test found a large PR gets “20 comments or more” even on clean code, with the AI “hallucinating rules that do not actually exist” and flagging linters “not even defined in the project”. G2 reviewers (225 reviews, 4.4★) say “Some comments are wrong or too long” and it “takes time to review everything and figure out what truly needs attention”. Trustpilot reviewers (3.2★) call it “more noise than signal” and report paying “5-10X more than the subscription fees per month in overage fees”. And the demand is real: Claude-BugHunter is the week’s #1 rising skill (+12k stars/7d) and Matt Pocock’s “Code Review” skill is up +4,670 stars/7d.</p></section>
+
+<section class="reveal"><h2>What it does</h2><ul class="checklist"><li>Reviews a PR diff locally with a strict signal filter — only three finding classes exist: real bugs, security holes, and data loss/corruption. If a finding is not one of these, it does not get reported.</li><li>Enforces a noise budget of max 5 findings per PR — the most severe 5 are kept, the rest are counted and dropped, and the report says how many were dropped.</li><li>Demands evidence for every finding — the exact file+line, a concrete failing scenario (what input triggers it, what breaks), and a confidence score. Anything below 70% confidence is not reported. Style, naming and formatting findings are forbidden unless they break the build.</li><li>Delivers one verdict: APPROVE / NEEDS CHANGES / BLOCK — nothing more. No “nice to have” section, no style notes, no filler.</li><li>Runs anywhere — the pre-checker is stdlib-only Python 3, no API key, no account, no network. It detects hardcoded secrets/API keys, SQL built by concatenation or interpolation, swallowed exceptions, and reports diff-size stats (files touched, lines added/removed, TODO/FIXME count, long functions added). Pipe a diff in from stdin or pass a file path; exit code 0/1/2 matches the verdict.</li></ul></section>
+
+<section class="reveal"><h2>What&rsquo;s inside</h2><ul class="checklist"><li>SKILL.md — the full skill: the signal filter, the noise budget, evidence rules, verdicts.</li><li>scripts/pr_review.py — stdlib-only Python 3 pre-checker: secrets, SQL injection patterns, swallowed exceptions, diff stats. No network, no credentials.</li><li>examples/risky-pr.diff — a two-file PR hiding a hardcoded Stripe live key, SQL by string concatenation, and a swallowed exception.</li><li>examples/good-pr.diff — a small, well-tested pricing fix that should pass clean.</li><li>skill.yaml — skill metadata (name, version 0.1.0, description).</li><li>README.md — product page text with worked examples.</li><li>LICENSE — MIT.</li></ul>
+<p class="small muted">Stdlib-only Python. No network, no credentials. Install: copy the folder into <code class="inline">~/.claude/skills/</code> and ask Claude Code to use it.</p></section>
+
+<section class="reveal"><h2>Worked example &mdash; real output</h2><p class="example">The risky fixture (hardcoded Stripe live key, SQL built by string concatenation, a swallowed exception around a charge call) gets 4 findings — SQL injection at src/orders.py:6 (90%), the hardcoded secret at src/users.py:5 (95%), a second SQL injection at src/users.py:16 (90%), the swallowed exception at src/users.py:30 (85%) — verdict BLOCK, exit code 2. All three planted problems found, in 4 findings, not 20. The clean fixture (a variable rename, a range check, a new test) gets 0 findings, verdict APPROVE, exit code 0 — a clean PR gets a one-line approval, no invented findings to justify the review.</p>
+<p class="small muted">This is the output of the included script on the stated inputs, not a promise for your setup. Your numbers will differ; the skill prices yours.</p></section>
+
+<section class="reveal"><h2>Honest limits</h2><ul class="limits"><li>This skill cannot replace a human reviewer. It reads only the diff, not runtime behaviour: it cannot see race conditions that depend on timing, data that only exists in production, or business rules that are not in the code.</li><li>It does not guarantee it catches every bug — the script catches deterministic patterns and the manual pass catches what you notice; bugs you do not notice are still bugs.</li><li>A clean verdict means “nothing found in these three classes”, not “this code is correct”.</li><li>It cannot check what is not in the diff — config changes, migrations run elsewhere, feature flags, and infrastructure are invisible to it.</li><li>Confidence scores are judgement, not measurement: verify the scenario before blocking a merge on one.</li></ul></section>
+
+<section id="buy" class="reveal"><h2>Buy with USDT</h2><p>There is no card checkout on this store. Buying is a manual transfer, in four steps:</p><ol class="buy-steps"><li><strong>Send 9 USDT (TRC20)</strong> to this wallet address:</li></ol><div class="wallet"><code>TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez</code><button type="button" data-copy="TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez">Copy address</button></div><ol class="buy-steps" start="2"><li><strong>Send the transaction hash</strong> by Instagram DM to <a href="https://www.instagram.com/agent2027boutique" rel="noopener">@agent2027boutique</a>.</li><li><strong>We verify the hash on-chain</strong> (Tron network, TRC20).</li><li><strong>The download link is sent back</strong> to you in the same Instagram DM.</li></ol><p class="small muted">Send exactly 9 USDT on the TRC20 network. Sending on the wrong network, or a different amount, cannot be verified the same way — double-check the address before you send. Once the download link has been delivered, the sale is final: it is a digital file, so it cannot be returned.</p></section>
+
+<section class="reveal"><h2>You may also need</h2><div class="grid related"><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">security</span></div><h3><a href="../claude-skill-safety-scan/">Claude Skill Safety Scan</a></h3><p class="problem">Scan any skill before it steals your keys.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">security</span></div><h3><a href="../vibe-code-security-audit/">Vibe Code Security Audit</a></h3><p class="problem">Find the holes before you ship.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">cost-guard</span></div><h3><a href="../cursor-bill-guard/">Cursor Bill Guard</a></h3><p class="problem">Stop your $20 Cursor Pro plan becoming a $1,400 hour.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article></div></section>
+</main>
+<footer><div class="wrap foot-grid"><div><p><strong>Priced Pain Finder</strong><br>Claude Code skills, priced by the pain they kill.<br>Every skill $9 one-time. Pay with USDT (TRC20).</p></div><div><p><a href="../../#skills">All skills</a><br><a href="../../#how-it-works">How buying works</a><br><a href="../../#faq">FAQ</a></p></div><div><p><a href="https://www.instagram.com/agent2027boutique" rel="noopener">Instagram: @agent2027boutique</a><br><span class="small">Questions or a payment hash? Send it by Instagram DM.</span></p></div></div><div class="wrap"><p class="small">All skills version 0.1.0, MIT licence. Prices inside the skills are snapshots read in November–December 2026 — verify current rates before relying on them. No skill guarantees a saving. This store makes no earnings claims.</p></div></footer>
+<div class="sticky-buy"><span class="sb-name">PR Review Filter Kit</span><span class="sb-price">$9</span><a class="btn" href="#buy">Buy with USDT</a></div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

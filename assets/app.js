@@ -83,7 +83,12 @@
     var resultCount = document.getElementById("result-count");
     var categoryLabel = {
       "cost-guard": "Cost guard", "billing": "Billing",
-      "migration": "Migration", "setup": "Setup"
+      "migration": "Migration", "setup": "Setup",
+      "security": "Security", "writing": "Writing", "seo": "SEO",
+      "productivity": "Productivity", "marketing": "Marketing",
+      "content": "Content",
+      "video": "Video", "dev-tools": "Dev Tools",
+      "ai-workflow": "AI Workflow", "gamedev": "Game dev"
     };
     function applyFilter() {
       var q = search ? search.value.trim().toLowerCase() : "";
@@ -124,13 +129,22 @@
           card.setAttribute("data-slug", p.slug);
           var label = categoryLabel[p.category] || p.category || "";
           var href = "product/" + p.slug + "/";
+          var coverCls = p.cover_class || "cover--a";
+          var badge = p.is_new ? '<span class="cover-badge">New</span>' : "";
+          var newTag = p.is_new ? '<span class="tag tag-new">New</span>' : "";
           card.innerHTML =
-            '<div class="card-meta"><span class="tag">Claude Code</span>' +
-            (label ? '<span class="tag tag-cat">' + escapeHtml(label) + "</span>" : "") + "</div>" +
+            '<div class="cover ' + coverCls + '">' +
+            '<span class="cover-vendor">' + escapeHtml(p.cover_vendor || "") + "</span>" + badge +
+            '<span class="cover-eyebrow">The bill that started it</span>' +
+            '<span class="cover-amount">' + escapeHtml(p.pain_amount || "") + "</span>" +
+            '<span class="cover-label">' + escapeHtml(p.pain_label || "") + "</span></div>" +
+            '<div class="card-body"><div class="card-meta"><span class="tag">Claude Code</span>' +
+            (label ? '<span class="tag tag-cat">' + escapeHtml(label) + "</span>" : "") + newTag + "</div>" +
             "<h3><a href=\"" + href + "\">" + escapeHtml(p.name || p.slug) + "</a></h3>" +
             "<p class=\"problem\">" + escapeHtml(p.tagline || "") + "</p>" +
             '<div class="price-row"><span class="price">$' + (p.price_usd || 9) + '</span><span class="price-note">one-time · USDT</span></div>' +
-            '<a class="btn btn-sm" href="' + href + '">View skill</a>';
+            '<p class="includes">Includes: SKILL.md + scripts + skill.yaml + LICENSE</p>' +
+            '<a class="btn btn-sm btn-block" href="' + href + '">View skill</a></div>';
           grid.appendChild(card);
           /* add a pill for a category the static HTML did not know */
           if (p.category && !document.querySelector('.pill[data-filter="' + p.category + '"]') && pillsWrap) {

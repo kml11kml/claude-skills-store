@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixpanel Bill Guard — Claude Code skill · $9 one-time · Priced Pain Finder</title>
+<meta name="description" content="Stop paying for events nobody ever queries. Mixpanel has no billing cap — and it bills you for events nobody ever queries. Growth starts at $24/mo for 10K events and scales t… $9 one-time, pay with USDT (TRC20).">
+<link rel="canonical" href="https://kml11kml.github.io/claude-skills-store/product/mixpanel-bill-guard/">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Priced Pain Finder">
+<meta property="og:title" content="Mixpanel Bill Guard — $9 one-time">
+<meta property="og:description" content="Stop paying for events nobody ever queries.">
+<meta property="og:url" content="https://kml11kml.github.io/claude-skills-store/product/mixpanel-bill-guard/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mixpanel Bill Guard — $9 one-time">
+<meta name="twitter:description" content="Stop paying for events nobody ever queries.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Mixpanel Bill Guard",
+  "description": "Stop paying for events nobody ever queries.",
+  "brand": {
+    "@type": "Brand",
+    "name": "Priced Pain Finder"
+  },
+  "category": "Cost guard",
+  "url": "https://kml11kml.github.io/claude-skills-store/product/mixpanel-bill-guard/",
+  "version": "0.1.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": 9,
+    "availability": "https://schema.org/InStock",
+    "url": "https://kml11kml.github.io/claude-skills-store/product/mixpanel-bill-guard/",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}
+</script>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="has-sticky-buy">
+<header class="nav"><div class="wrap nav-inner"><a class="wordmark" href="../../"><span class="mark">$</span>Priced Pain <span>Finder</span></a><nav class="nav-links" aria-label="Main"><a href="../../#skills">Skills</a><a class="hide-sm" href="../../#how-it-works">How it works</a><a class="hide-sm" href="../../#faq">FAQ</a><a href="https://www.instagram.com/agent2027boutique" rel="noopener">Instagram</a><a class="btn nav-cta" href="#buy">Buy — $9</a></nav></div></header>
+<main class="wrap">
+<p class="breadcrumb"><a href="../../">Home</a> / <a href="../../#skills">Skills</a> / Cost guard / Mixpanel Bill Guard</p>
+<div class="cover product-cover cover--j"><span class="cover-vendor">Mixpanel</span><span class="cover-eyebrow">The bill that started it</span><span class="cover-amount">$2,289/mo</span><span class="cover-label">for 20M events — and there is no billing cap</span></div>
+<div class="product-head">
+<div>
+<span class="eyebrow">Claude Code skill</span>
+<h1>Mixpanel Bill Guard</h1>
+<p class="lede" style="font-size:19px;color:var(--muted)">Stop paying for events nobody ever queries.</p>
+<div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">Cost guard</span><span class="tag">v0.1.0</span><span class="tag">MIT licence</span></div>
+</div>
+<aside class="buy-box" aria-label="Buy this skill"><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · no subscription</span></div><p class="small muted">Claude Code skill · v0.1.0 · MIT licence</p><a class="btn" href="#buy">Buy with USDT — $9</a><p class="small"><strong>What you get:</strong> SKILL.md, scripts, skill.yaml, LICENSE. Download link delivered after payment is verified.</p><p class="small muted">No card checkout. No account needed. Payment is a manual USDT transfer — see the steps below.</p></aside>
+</div>
+
+<section class="reveal"><h2>The problem</h2><p>Mixpanel has no billing cap — and it bills you for events nobody ever queries. Growth starts at $24/mo for 10K events and scales to $2,289/mo for 20M events, with overage at about $0.00028/event — and the Group Analytics add-on charges 40% of overage costs on top. Users report “event-based pricing gets expensive fast at scale” and “unexpected bills when traffic spikes or events aren&#x27;t properly filtered.”</p></section>
+
+<section class="reveal"><h2>What it does</h2><ul class="checklist"><li>Audits an event CSV export by event — so you see which events are actually burning the meter, instead of one total on the invoice.</li><li>Exposes the unqueried events — events with zero queries in the whole export, with their share of volume. These are pure waste: you pay for every firing and nobody uses them.</li><li>Flags spike days — any day over 3x the daily median event volume, with the event that drove it. One bot day is the most expensive failure mode in Mixpanel because there is no cap.</li><li>Projects month-end events and cost from the run-rate — vs the plan allowance, with overage at the published ~$0.00028/event rate and the Group Analytics (+40%) and Data Pipelines (+20%) surcharge math shown line by line, plus a spike-excluded projection.</li><li>Names the days until the limits — when the plan allowance runs out, and how long until the 1M-event Free-plan query pause, at the run-rate.</li><li>Hands you the Lexicon drop list — the unqueried events with their monthly volume and the overage saving from dropping them.</li><li>Names the dashboard guardrails that matter, in order — usage alerts at 85% and 100%, Lexicon drops, client-side sampling, data governance rules, bot filtering, upgrade timing, annual billing.</li><li>Never invents a price — overage dollars come only from the published ~$0.00028/event Growth rate and your export&#x27;s own event counts. Stdlib-only Python 3, no network, no API key, no account access.</li></ul></section>
+
+<section class="reveal"><h2>What&rsquo;s inside</h2><ul class="checklist"><li>SKILL.md — the full skill: event audit, unqueried events, spike days, month projection, Lexicon drop list.</li><li>scripts/mixpanel_bill_guard.py — stdlib-only Python 3 event auditor.</li><li>examples/events-example.csv — a 14-day example event export (example data, not a real account).</li><li>skill.yaml — skill metadata (name, version 0.1.0, description).</li><li>README.md — product page text with worked examples.</li><li>LICENSE — MIT.</li></ul>
+<p class="small muted">Stdlib-only Python. No network, no credentials. Install: copy the folder into <code class="inline">~/.claude/skills/</code> and ask Claude Code to use it.</p></section>
+
+<section class="reveal"><h2>Worked example &mdash; real output</h2><p class="example">Example data (the fixture in examples/events-example.csv, not a real account): 14 days, 87,105 events on Growth ($24/mo, 10K included) — 25,200 events (28.9%) never queried, a bot-traffic spike day of 31,440 events (7.3x the daily median), and the 10,000-event allowance exhausted on day 3. Projected month: $93.25; dropping the two unqueried events in Lexicon saves about $21.17/month.</p>
+<p class="small muted">This is the output of the included script on the stated inputs, not a promise for your setup. Your numbers will differ; the skill prices yours.</p></section>
+
+<section class="reveal"><h2>Honest limits</h2><ul class="limits"><li>The skill audits an event export you hand it. It cannot see your real-time billing, your usage alerts, or your plan — check the billing page in the Mixpanel dashboard before paying anything.</li><li>Prices are Mixpanel&#x27;s published prices as of November 2026 (Growth from $24/month for 10K events, overage ~$0.00028/event, Group Analytics +40% of overage, Data Pipelines +20% of overage, Free plan queries pause after 1M events/month, MTU plans from $20,000/year); verify at mixpanel.com/pricing and edit the constants in the script when they move.</li><li>The script does not price MTU plans — if you are on an MTU plan, use the event-volume sections only and check the billing page for the real overage number.</li><li>The query counts in the export are only as good as the export — check Lexicon before dropping anything.</li><li>This skill reduces surprise bills. It does not guarantee any saving, it never executes a payment, and it never changes your Mixpanel plan, alerts, Lexicon, or settings.</li></ul></section>
+
+<section id="buy" class="reveal"><h2>Buy with USDT</h2><p>There is no card checkout on this store. Buying is a manual transfer, in four steps:</p><ol class="buy-steps"><li><strong>Send 9 USDT (TRC20)</strong> to this wallet address:</li></ol><div class="wallet"><code>TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez</code><button type="button" data-copy="TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez">Copy address</button></div><ol class="buy-steps" start="2"><li><strong>Send the transaction hash</strong> by Instagram DM to <a href="https://www.instagram.com/agent2027boutique" rel="noopener">@agent2027boutique</a>.</li><li><strong>We verify the hash on-chain</strong> (Tron network, TRC20).</li><li><strong>The download link is sent back</strong> to you in the same Instagram DM.</li></ol><p class="small muted">Send exactly 9 USDT on the TRC20 network. Sending on the wrong network, or a different amount, cannot be verified the same way — double-check the address before you send. Once the download link has been delivered, the sale is final: it is a digital file, so it cannot be returned.</p></section>
+
+<section class="reveal"><h2>You may also need</h2><div class="grid related"><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">Cost guard</span></div><h3><a href="../datadog-bill-guard/">Datadog Bill Guard</a></h3><p class="problem">Stop paying the whole month for a 5-day spike.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">Billing</span></div><h3><a href="../supabase-bill-guard/">Supabase Bill Guard</a></h3><p class="problem">Stop the $25 Pro plan turning into a $100+ bill.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">Billing</span></div><h3><a href="../openai-api-bill-guard/">OpenAI API Bill Guard</a></h3><p class="problem">Stop a $5 account becoming a $9,152 bill.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article></div></section>
+</main>
+<footer><div class="wrap foot-grid"><div><p><strong>Priced Pain Finder</strong><br>Claude Code skills, priced by the pain they kill.<br>Every skill $9 one-time. Pay with USDT (TRC20).</p></div><div><p><a href="../../#skills">All skills</a><br><a href="../../#how-it-works">How buying works</a><br><a href="../../#faq">FAQ</a></p></div><div><p><a href="https://www.instagram.com/agent2027boutique" rel="noopener">Instagram: @agent2027boutique</a><br><span class="small">Questions or a payment hash? Send it by Instagram DM.</span></p></div></div><div class="wrap"><p class="small">All skills version 0.1.0, MIT licence. Prices inside the skills are snapshots read in November 2026 — verify current rates before relying on them. No skill guarantees a saving. This store makes no earnings claims.</p></div></footer>
+<div class="sticky-buy"><span class="sb-name">Mixpanel Bill Guard</span><span class="sb-price">$9</span><a class="btn" href="#buy">Buy with USDT</a></div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

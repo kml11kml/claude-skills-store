@@ -7,12 +7,12 @@ Source of truth: each skill's `README.md` and `SKILL.md` in `~/workspace/daily-s
 ## Store-wide facts
 
 - **Store:** Priced Pain Finder
-- **Price:** $9 one-time per skill (all nine).
+- **Price:** $9 one-time per skill (all nineteen).
 - **Payment:** USDT TRC20 direct sale only — no fake checkout, no card form.
 - **Wallet (TRC20):** `TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez`
 - **Buy flow:** customer sends USDT → sends the tx hash via Instagram DM (@agent2027boutique) → hash is verified on-chain → download link is delivered.
 - **All skills:** version 0.1.0, MIT licence, stdlib-only Python, no network, no credentials. Exception: MCP Setup Kit's servers need Node.js 18+ with `npx` (its scripts are stdlib-only Python).
-- **Rate freshness:** rates inside the skills are snapshots read in November 2026 (GitHub 2026-11-12; Copilot/Vercel/Notion November 2026; Cursor, Supabase, Cloudflare, Figma, MCP gateway prices November 2026). Keep each product's "verify rates before relying on them" wording.
+- **Rate freshness:** rates inside the skills are snapshots read in November 2026 (GitHub 2026-11-12; Copilot/Vercel/Notion November 2026; Cursor, Supabase, Cloudflare, Figma, MCP gateway prices November 2026; OpenAI, AWS, Zapier, Shopify, Railway, ElevenLabs, Descript, pentest and diagramming prices November 2026). Keep each product's "verify rates before relying on them" wording.
 - **Known source gap:** the READMEs still say "Buy the skill here on Gumroad" in their Quick start sections — Cursor Bill Guard and Cloudflare Bill Guard (the Supabase, Figma and MCP READMEs have no Gumroad line). The store overrides that with the USDT flow above. The README text was not changed; render the store's USDT flow, not the Gumroad line.
 - **Known source gap (2026-11-25 batch):** MCP Setup Kit's complaint evidence is second-hand via independent review sites documenting the repricing criticism — no verbatim Reddit user quote of the form "I pay $X for MCP and still…" was found, and the kit does not claim otherwise.
 - **Known source gap:** Copilot Credit Guard and Vercel Bill Guard have no explicit "Files" table in their READMEs. Their "What's inside" lists were built from the actual files on disk (verified by directory listing) plus the README/SKILL.md descriptions.
@@ -345,3 +345,361 @@ Source of truth: each skill's `README.md` and `SKILL.md` in `~/workspace/daily-s
 - This skill finds wasted seats. It does not guarantee any saving: your real saving depends on your plan, billing cycle, and whether downgraded seats are reassigned.
 
 **Buy note:** $9 one-time, USDT TRC20 direct sale. Send $9 USDT to `TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez`, DM the tx hash to @agent2027boutique on Instagram, the hash is verified on-chain, then the download link is delivered.
+
+---
+
+## 10. OpenAI API Bill Guard — `openai-api-bill-guard` — billing — $9
+
+**Tagline:** Stop a $5 account becoming a $9,152 bill.
+
+**The problem:** A $5 prepaid balance is not a hard stop. In March 2026 a personal API org that had only ever paid $5 (Tier 1) with auto-reload off kept running for about two weeks and 4,797 requests, reaching $9,152 in spend and a −$9,709 balance. Neither the Tier 1 limit nor the credit-exhaustion cutoff stopped it. Another account on a $5 limit accrued −$563.88 in overage — an 11,000% overage. OpenAI shipped an enforceable hard spend limit on July 22, 2026 — but it is off by default, and a small overage can still pass while it propagates.
+
+**What it does:**
+
+- Audits a usage CSV export by project, API key and model, priced with OpenAI list prices (Nov 2026).
+- Projects month-end spend from the run-rate — a $50 day becomes a $1,500 month before the invoice says so.
+- Detects agent retry loops: any project+model whose daily tokens jump more than 3x over the previous day.
+- Names the dashboard settings that matter, in order: hard spend limit, per-project limits, auto-recharge OFF, one key per project.
+- Pre-flight cost estimator for agent loops, before you hand an agent a key and walk away.
+- Stdlib-only Python 3, no network, no API key, no account access.
+
+**What's inside:**
+
+- `SKILL.md` — the full skill: usage audit, month-end projection, loop detection, dashboard settings, pre-flight estimator.
+- `scripts/openai_bill_guard.py` — stdlib-only Python 3 audit script. No network, no API key, no account access.
+- `examples/usage-example.csv` — a week's usage export to run the audit on.
+- `skill.yaml` — skill metadata (name, version 0.1.0, description).
+- `README.md` — product page text with worked examples.
+- `LICENSE` — MIT.
+
+**Worked example (real output):** A week's usage export — a website chatbot, a Codex agent and a classifier: total $355.59, the Codex agent alone $269.12 (75.7%). Month-end projection $1,523.95. The loop detector caught the day the agent burned $182.50 in 24 hours — 52,000,000 tokens vs 6,120,000 the day before (8.5x).
+
+**Honest limits:**
+
+- The skill prices a usage export you hand it. It cannot see your real-time billing or your spend limits — check Settings > Billing in the dashboard.
+- The hard spend limit propagates with a delay, so set limits below what you can afford.
+- Prices are OpenAI list prices as read in November 2026; verify before relying on them.
+- It does not guarantee any saving, and it never executes a payment or changes your OpenAI settings.
+
+**Buy note:** $9 one-time, USDT TRC20 direct sale. Send $9 USDT to TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez, DM the tx hash to @agent2027boutique on Instagram, the hash is verified on-chain, then the download link is delivered.
+
+---
+
+## 11. AWS Bill Guard — `aws-bill-guard` — billing — $9
+
+**Tagline:** Stop a tutorial becoming a $1,100 bill.
+
+**The problem:** AWS has no hard spending cap on classic accounts. Budgets only send alerts, and their data lags 8–24 hours. A developer followed the official AWS Amplify guide and was charged $1,100. A startup's bill went from a comfortable $500–600 to over $1,000, and nobody had shipped anything that dramatic. A census of 275 first-person surprise bills found the typical bill is $2,000 and the largest is $300,000 — and 91% hit a platform with no hard spending cap at the time.
+
+**What it does:**
+
+- Audits your Cost Explorer export — spend by service and region, top-5 waste lines with dollar amounts, projected monthly total, savings table. Stdlib-only Python 3, no credentials, no network.
+- Names the top-5 waste lines — NAT gateway ($32.40/mo flat), idle Elastic IPv4 ($3.60/mo), unattached EBS volumes, idle/staging RDS, zombie staging stacks in forgotten regions.
+- Sets Budgets that warn in time — alerts at 50/80/100%, a forecasted-spend budget, and Cost Anomaly Detection for the single-day spike.
+- Adds a Lambda kill-switch, dry-run first — the SNS → Lambda pattern developers built after their own surprise bills. It stops only resources you tag bill-guard=auto-stop, and never touches production unless you tag it yourself.
+
+**What's inside:**
+
+- `SKILL.md` — the full skill: Cost Explorer audit, top-5 waste lines, Budgets setup, Lambda kill-switch.
+- `scripts/aws_bill_guard.py` — stdlib-only Python 3 audit script. No credentials, no network.
+- `examples/cost-explorer-example.csv` — a small account export to run the audit on.
+- `skill.yaml` — skill metadata (name, version 0.1.0, description).
+- `README.md` — product page text with worked examples.
+- `LICENSE` — MIT.
+
+**Worked example (real output):** A small account audit — six flagged lines, $158.80/month of potential saving, 72.8% of the month's spend. Top lines: idle/staging RDS $54.30/mo, two NAT gateways $32.40/mo each, staging/dev EC2 $24.10/mo, unattached EBS $12.00/mo. Projected monthly total $218.25.
+
+**Honest limits:**
+
+- The skill works from your Cost Explorer export — it cannot see your real billing.
+- Budgets are alerts, not caps, and classic AWS accounts have no hard spending limit.
+- Prices are AWS list prices as read in November 2026.
+- It reduces surprise bills; it does not guarantee any saving, and it never executes a payment or stops a resource on its own.
+
+**Buy note:** $9 one-time, USDT TRC20 direct sale. Send $9 USDT to TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez, DM the tx hash to @agent2027boutique on Instagram, the hash is verified on-chain, then the download link is delivered.
+
+---
+
+## 12. Zapier Task Guard — `zapier-task-guard` — cost-guard — $9
+
+**Tagline:** Stop one workflow burning 400 tasks a week.
+
+**The problem:** Zapier charges per task — and one workflow can eat your whole plan while the rest barely register. A Professional-plan user added OpenAI nodes to 3 workflows and the bill jumped to $160 in a month: “One workflow alone burned through 400 tasks in a week” — with “no alert, no log that made sense, just a bill that was higher than it should've been.” Every action step burns a task, 1 AI call costs up to 5 tasks, 1 MCP call costs 2 — and there is no per-workflow spending cap in Zapier.
+
+**What it does:**
+
+- Ranks your Zaps by tasks/month from a real CSV export of your usage.
+- Flags AI-heavy Zaps, MCP steps, runs above 5,000/month (a suspected loop or unfiltered trigger), and runs costing 10+ tasks each.
+- Projects the monthly bill, including overage at 1.25x (annual) or 2.5x (monthly), and warns before the 3x plan limit where Zapier pauses Zaps.
+- Gives the fixes in payoff order: filter before any expensive node, stop the loop, move AI calls out of Zapier, move the high-volume Zap to n8n or Make.
+
+**What's inside:**
+
+- `SKILL.md` — the full skill: Zap ranking, AI/MCP cost flags, loop detection, monthly projection, fixes in payoff order.
+- `scripts/zapier_task_guard.py` — stdlib-only Python 3 audit script.
+- `examples/zaps-example.csv` — a usage export to run the audit on.
+- `skill.yaml` — skill metadata (name, version 0.1.0, description).
+- `README.md` — product page text with worked examples.
+- `LICENSE` — MIT.
+
+**Worked example (real output):** Top burner: a Slack #general mirror — 60,000 tasks/mo, 93.3% of all tasks, flagged HIGH RUNS (20,000 runs/mo — unfiltered trigger or loop). The OpenAI lead scorer burned 1,750 tasks a month — about 400 a week, the exact pattern from the $160-bill report. Projected monthly bill $855.29 on 64,280 tasks.
+
+**Honest limits:**
+
+- The skill prices usage from a CSV you export; it cannot see your Zapier billing page or plan.
+- It prevents overage by finding the burners — it cannot enforce a cap Zapier does not offer, and it never changes your Zaps for you.
+- It does not guarantee any saving.
+
+**Buy note:** $9 one-time, USDT TRC20 direct sale. Send $9 USDT to TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez, DM the tx hash to @agent2027boutique on Instagram, the hash is verified on-chain, then the download link is delivered.
+
+---
+
+## 13. Shopify App Audit — `shopify-app-audit` — billing — $9
+
+**Tagline:** Stop apps eating a third of your bill.
+
+**The problem:** You sign up for Shopify at $39 a month. Fast forward a year, and you are staring at a monthly bill of $290 — and the core platform fee did not change. On r/shopify, one merchant wrote: “Every month when I look at my bill over 1/3 of it is app charges.” The average store installs 6–8 paid apps costing $200 to $500 every month.
+
+**What it does:**
+
+- Builds your real app register from invoices (not list prices) and classifies every app by billing type.
+- Flags the four money leaks: apps nobody used in 90 days, two apps doing the same job, usage and per-transaction pricing that grows with your sales, and apps holding your data hostage because it cannot be exported.
+- Prices the keep-vs-replace-vs-rebuild decision — including when a one-off custom build with Claude Code beats renting a $15/month app forever.
+- Includes the quarterly routine that keeps the register honest.
+
+**What's inside:**
+
+- `SKILL.md` — the full step-by-step audit: building the register from Shopify billing, vendor billing pages and card statements; the keep-vs-replace-vs-rebuild rule; the quarterly routine.
+- `scripts/shopify_app_audit.py` — stdlib-only Python 3 audit script (tested).
+- `examples/apps-example.csv` — a realistic 5-app register to run it on.
+- skill.yaml, README.md, LICENSE (MIT).
+
+**Worked example (real output):** A 5-app register from real published prices — Klaviyo $45, Judge.me $15, Loox $49.99, PageFly $24 (unused 120 days), Recharge $99: total $232.99/mo in apps vs a $39 plan fee — apps are 85.7% of the bill, 6.0x the plan. Potential saving $73.99/mo ($887.88/yr): Recharge flagged tier-creep + lock-in, Loox duplicates Judge.me, PageFly unused 120 days.
+
+**Honest limits:**
+
+- The skill works from the register you build — it cannot see your Shopify billing or real invoices, and externally billed apps must be added by hand.
+- It never cancels an app for you; every cancellation is your decision, verified against the real invoice.
+- It does not guarantee any saving.
+
+**Buy note:** $9 one-time, USDT TRC20 direct sale. Send $9 USDT to TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez, DM the tx hash to @agent2027boutique on Instagram, the hash is verified on-chain, then the download link is delivered.
+
+---
+
+## 14. Skills-over-MCP Kit — `skills-over-mcp-kit` — setup — $9
+
+**Tagline:** Ship your MCP server as a Claude Skill — and stop paying a gateway for it.
+
+**The problem:** Two things happened to hosted MCP in November 2026. Composio raised managed-app calls from $0.0005 to $0.01 — a 20x hike: at 100K managed Salesforce calls past the free allowance the bill is about $1,000 instead of the $50 the old flat rate implied. And Smithery shut its MCP proxy and managed identity on October 31, 2026, killing every server.smithery.ai and run.tools URL — if your config still points there, it is already broken. Meanwhile Anthropic put Skills over MCP into public beta on November 24, 2026.
+
+**What it does:**
+
+- Audits your .mcp.json for dead hosted gateways — Smithery's proxy is gone, and configs still pointing there are already broken.
+- Inventories your MCP server's tools from a tools/list dump.
+- Generates Skills-over-MCP scaffolds (skills/list + skills/get resources) so your server publishes skills Claude loads only when needed — versioned with the server, $0 in gateway fees.
+- Prices the gateway alternative: Composio Pro vs Arcade Team vs self-hosted at your call volume.
+- Stdlib-only Python audit script, tested on real fixture configs.
+
+**What's inside:**
+
+- `SKILL.md` — the full step-by-step workflow: dead-gateway audit, tool inventory, scaffold generation, publishing via skills/list + skills/get, and the Claude Code 2.1.331+ test checklist.
+- `scripts/mcp_skill_audit.py` — stdlib-only Python 3 audit + scaffold generator.
+- `examples/` — fixture .mcp.json and tool inventory (tools-example.json) to test against.
+- `README.md` — full worked example with real output, honest limits.
+- skill.yaml, LICENSE (MIT).
+
+**Worked example (real output):** Audit on a fixture config (one dead Smithery Jira URL, one local notes server, one Composio Salesforce URL): 3 servers, 8 tools, 1 dead URL. Gateway cost at 50,000 calls/month: Composio Pro $529, Arcade Team $525, self-hosted skill $0.
+
+**Honest limits:**
+
+- Free MCP-to-skill converters already exist. What you are buying is the server-side Skills-over-MCP packaging plus the Smithery migration audit — not the conversion itself.
+- Skills over MCP is a Nov 2026 public beta and the spec may change.
+- The audit script is stdlib-only Python with no network access; the MCP servers themselves run wherever they were built.
+- It does not guarantee any saving, and it never executes a payment or changes your MCP config for you.
+
+**Buy note:** $9 one-time, USDT TRC20 direct sale. Send $9 USDT to TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez, DM the tx hash to @agent2027boutique on Instagram, the hash is verified on-chain, then the download link is delivered.
+
+---
+
+## 15. Railway Bill Guard — `railway-bill-guard` — billing — $9
+
+**Tagline:** Stop paying for services nobody calls.
+
+**The problem:** Railway bills allocated resources, not traffic: “you pay for allocated resources, not traffic” — an idle service still burns CPU/RAM. The Hobby plan is $5/month and Pro is $20/month, but that fee is only a minimum usage commitment covering the first $5/$20 of usage; usage above it is billed in arrears. The $5 is not a cap. In November 2026 Trustpilot reviews, one user was “charged $150 over several months, even though I was only trying it for one month” after cancelling; another was charged $13.13 after cancelling before renewal, refund refused.
+
+**What it does:**
+
+- Audits a usage CSV export by service, environment and deploy type, priced from the export's own cost column — never a guessed price.
+- Flags idle services: allocated CPU/RAM with ~zero requests. The classic Railway leak.
+- Flags PR-deploy mirrors: every open PR is a full billed copy of your workload.
+- Breaks out public-egress spend and its share of the total.
+- Projects month-end cost from the run-rate, with the estimated invoice for Hobby ($5) or Pro ($20).
+- Names the dashboard settings that matter, in order: usage limit, delete unused services, close merged PRs, private networking, right-size replicas.
+- Stdlib-only Python 3, no network, no API key, no account access.
+
+**What's inside:**
+
+- `SKILL.md` — the full skill: usage audit, idle-service and PR-mirror flags, egress breakdown, month-end projection, setup guide.
+- `scripts/railway_bill_guard.py` — stdlib-only Python 3 audit script. No network, no API key, no account access.
+- `examples/usage-example.csv` — a week's usage export to run the audit on.
+- `skill.yaml` — skill metadata (name, version 0.1.0, description).
+- `README.md` — product page text with worked examples.
+- `LICENSE` — MIT.
+
+**Worked example (real output):** A week's usage export — production API, worker, a staging service nobody called, one PR deploy open 3 days: total $11.10, month-end projection $47.57 on a $5 Hobby plan. The idle staging service burned $2.66 (24.0% of spend) with 0 requests; the PR mirror cost $1.65 (14.9%). Deleting the idle service and closing the PR cuts the projected month to about $29. (Example fixture data, not a real account.)
+
+**Honest limits:**
+
+- The skill audits a usage export you hand it. It cannot see your real-time billing or your usage limit — check the Usage tab in the Railway dashboard.
+- Plan fees are Railway's published prices as of November 2026 (Hobby $5, Pro $20).
+- It does not guarantee any saving, and it never executes a payment or changes your Railway settings.
+
+**Buy note:** $9 one-time, USDT TRC20 direct sale. Send $9 USDT to TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez, DM the tx hash to @agent2027boutique on Instagram, the hash is verified on-chain, then the download link is delivered.
+
+---
+
+## 16. ElevenLabs Credit Guard — `elevenlabs-credit-guard` — cost-guard — $9
+
+**Tagline:** Stop voice credits evaporating on discarded generations.
+
+**The problem:** Every generation costs credits — including the ones you throw away. An r/ElevenLabs user on the Creator plan ($22/month) reported in August 2026: “I ran out of credits in 4 days. And I paid for the Creator plan.” A Trustpilot reviewer burned “50K credits out of 130K credits on a single hypno session, and it STILL doesn't sound right.” The meter: roughly 1 credit per character, ~1,000 credits per minute of speech, and high-quality voices cost 2x credits. Paid credits roll over at most 2 months.
+
+**What it does:**
+
+- Prices a script before you generate it — characters to credits to cost per finished minute, per plan and per model.
+- Budgets the retries in advance, because regenerations are billed again.
+- Warns when one script eats most of your monthly allowance.
+- Names the cheaper model: Flash / Turbo at roughly half the credits of v4, and the 2x high-quality voice trap.
+- Batching rules: test one paragraph first, lock the voice settings, generate in chunks.
+- A local monthly ledger that tracks used vs allowance and warns about credits heading for expiry.
+- Stdlib-only Python 3, no network, no API key, no account access.
+
+**What's inside:**
+
+- `SKILL.md` — the full skill: script pricing, retry budgeting, model picker, batching rules, rollover ledger.
+- `scripts/elevenlabs_credit_guard.py` — stdlib-only Python 3 credit estimator script.
+- `examples/script-example.txt` — a short script to price.
+- `skill.yaml` — skill metadata (name, version 0.1.0, description).
+- `README.md` — product page text with worked examples.
+- `LICENSE` — MIT.
+
+**Worked example (real output):** A short script (2,504 characters, ~2.9 minutes of speech) on Starter, v4, high-quality voice, with 3 retries: one clean take 5,008 credits ($1.00); with retries 20,032 credits ($4.01) — 66.8% of a whole month's Starter allowance. The same script on Flash, standard voice: $0.68 with retries instead of $4.01.
+
+**Honest limits:**
+
+- The skill prices a script file you hand it. It cannot see your real ElevenLabs balance or your rollover expiry — check the dashboard.
+- Prices are ElevenLabs list prices as published in November 2026; verify at elevenlabs.io/pricing.
+- It does not guarantee any saving, and it never executes a payment or changes your ElevenLabs settings.
+
+**Buy note:** $9 one-time, USDT TRC20 direct sale. Send $9 USDT to TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez, DM the tx hash to @agent2027boutique on Instagram, the hash is verified on-chain, then the download link is delivered.
+
+---
+
+## 17. Descript Credit Guard — `descript-credit-guard` — cost-guard — $9
+
+**Tagline:** Stop a month's AI credits vanishing in 15 minutes.
+
+**The problem:** One reviewer burned all 400 credits — the entire Hobbyist monthly allowance — in under 15 minutes. Another spent 800 credits cleaning filler pauses in a short clip. Descript gives you a fixed bucket of media hours and AI credits each month, and the bucket does not refill: unused hours and credits do not roll over, and only Creator and Business can buy top-ups. Hobbyist is $24/month ($16 annual), 10 media hours, 400 AI credits; Creator $35 ($24), 30 hours, 800 credits; Business $65 ($50), 40 hours, 1,500 credits.
+
+**What it does:**
+
+- Budgets a project plan (JSON list of clips: duration + AI features) into total media hours and AI credits, clip by clip.
+- Prices it against every Descript plan and names the cheapest plan that fits — and exactly how far over the others are.
+- Flags the Hobbyist trap: over the 400-credit cap with no top-up available.
+- Compares annual vs month-to-month billing: Hobbyist $192/year vs $288/year, Creator $288 vs $420, Business $600 vs $780.
+- Teaches the cheapest order of operations: cut first, run each AI feature once on the final cut, batch the AI pass.
+- Stdlib-only Python 3, no network, no API key, no account access.
+
+**What's inside:**
+
+- `SKILL.md` — the full skill: project budgeting, plan comparison, Hobbyist-trap flag, annual vs monthly comparison, cheapest order of operations.
+- `scripts/descript_credit_guard.py` — stdlib-only Python 3 budget script.
+- `examples/project-example.json` — a podcast season plan to budget.
+- `skill.yaml` — skill metadata (name, version 0.1.0, description).
+- `README.md` — product page text with worked examples.
+- `LICENSE` — MIT.
+
+**Worked example (real output):** A weekly interview podcast season — 8 episodes at 45 minutes with Studio Sound and filler removal, plus 4 teaser clips: 12 clips, 6.67 media hours, 600 AI credits. Hobbyist fits the hours but not the credits — 200 over the 400 cap, and Hobbyist cannot buy top-ups. Cheapest plan that fits: Creator ($24/mo billed annually).
+
+**Honest limits:**
+
+- The skill budgets a project plan you hand it. It cannot see your real Descript balance or remaining credits — check Descript > Settings before you spend.
+- Prices and allowances are Descript's plans as reported in November 2026; verify live at descript.com/pricing.
+- Features with no verified per-file credit cost are reported as unpriced, never guessed.
+- It does not guarantee any saving, and it never executes a payment or changes your Descript settings.
+
+**Buy note:** $9 one-time, USDT TRC20 direct sale. Send $9 USDT to TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez, DM the tx hash to @agent2027boutique on Instagram, the hash is verified on-chain, then the download link is delivered.
+
+---
+
+## 18. Vibe Code Security Audit — `vibe-code-security-audit` — security — $9
+
+**Tagline:** Find the holes before you ship.
+
+**The problem:** AI coding assistants let a small team ship a production product in days — but the code they write often looks right while skipping basic protections: missing access checks, exposed secrets, risky packages. Finding out late is expensive: a manual pentest of one web app usually costs $5,000–$30,000, a fixed-fee audit from a solo practitioner $1,500–$8,000, automated scanner subscriptions $50–$500/month. And the wave is real: Claude-BugHunter had 23,639 GitHub stars on Nov 26, 2026, +1,652 stars that day.
+
+**What it does:**
+
+- Scans the repo for leaked secrets — AWS keys, GitHub/Slack/Stripe keys, private keys, database URLs with credentials, JWTs — and prints masked values only, so the report itself never becomes a leak.
+- Walks the OWASP Top 10 route by route: broken access control, injection, cryptographic failures, misconfiguration, SSRF and more. Every check names a file:line and a concrete fix.
+- Inventories dependencies from package.json, requirements.txt and go.mod, and flags unpinned versions that let a fresh install silently pull different code.
+- Produces a severity-ordered findings report with a retest checklist: secret scan clean, 0 unpinned, admin routes returning 401/403, lockfile committed.
+- Stdlib-only Python 3, no network, no API key, no account access.
+
+**What's inside:**
+
+- `SKILL.md` — the full skill: OWASP Top 10 sweep, secret scan, dependency inventory, findings report, retest checklist.
+- `scripts/secret_scan.py` — stdlib-only Python 3 secret scanner (masked output only).
+- `scripts/dependency_inventory.py` — stdlib-only Python 3 dependency inventory.
+- `examples/fixture-app` — a deliberately vulnerable demo app with planted, obviously fake secrets.
+- `skill.yaml` — skill metadata (name, version 0.1.0, description).
+- `README.md` — product page text with worked examples.
+- `LICENSE` — MIT.
+
+**Worked example (real output):** The included fixture app — a deliberately vulnerable demo with planted, obviously fake secrets: the secret scanner found 7 findings in 4 files, including an AWS access key, an OpenAI API key and a Stripe test key (masked in the report). The same app hides an /admin/users route with no auth check, a SQL query built by string concatenation, and eval() on user input; 6 of 7 dependencies are unpinned or ranged.
+
+**Honest limits:**
+
+- This skill does static checks only. It does not replace a human pentest ($5,000–$30,000) and does not satisfy a SOC 2 auditor or any compliance requirement.
+- The secret scanner matches patterns, not live credentials — absence of findings does not prove a repo is clean.
+- The dependency inventory is a local list, not a live CVE feed — run npm audit, pip-audit or govulncheck for known vulnerabilities.
+
+**Buy note:** $9 one-time, USDT TRC20 direct sale. Send $9 USDT to TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez, DM the tx hash to @agent2027boutique on Instagram, the hash is verified on-chain, then the download link is delivered.
+
+---
+
+## 19. Diagram Code Kit — `diagram-code-kit` — setup — $9
+
+**Tagline:** On-brand diagrams as Mermaid code, not a per-seat subscription.
+
+**The problem:** Lucidchart charges $9/month for one person and $10/user/month for a team, and its free plan allows only 3 editable documents of up to 75 shapes each. Miro Starter is $8/user/month. Worse, the exit is a trap: Lucidchart's free plan cannot export to VSDX — the format most importers read — so diagrams are locked in unless you export while a paid plan is still active. And the demand is real: the week of 20–27 Nov 2026, the diagram-design skill was #1 on skilld.dev trending for the week.
+
+**What it does:**
+
+- A diagram style system — colors, fonts and spacing tokens — so every diagram looks like it came from the same team.
+- Prompt patterns for each diagram type: flowchart, architecture, sequence diagram, ERD.
+- A stdlib-only Python 3 Mermaid syntax validator that reports errors with line numbers.
+- A Lucidchart / Miro exit checklist: export VSDX before cancelling, map each old diagram to a Mermaid file, keep diagrams in git next to the code.
+- Three example diagrams (checkout flowchart, login sequence, shop architecture), all checked by the validator.
+
+**What's inside:**
+
+- `SKILL.md` — the full skill: style system, prompt patterns per diagram type, validator, exit checklist.
+- `scripts/mermaid_lint.py` — stdlib-only Python 3 Mermaid syntax validator.
+- `examples/checkout-flow.mmd, login-sequence.mmd, shop-architecture.mmd` — three example diagrams, all checked by the validator.
+- `examples/style-tokens.md` — the style-tokens file.
+- `skill.yaml` — skill metadata (name, version 0.1.0, description).
+- `README.md` — product page text with worked examples.
+- `LICENSE` — MIT.
+
+**Worked example (real output):** A checkout flowchart, validated by the included linter: 0 errors, 0 warnings. The kit ships three checked example diagrams (checkout flowchart, login sequence, shop architecture) plus the style-tokens file.
+
+**Honest limits:**
+
+- Mermaid only — it does not generate diagrams in Lucidchart, Miro, Visio, or any proprietary format.
+- No live co-editing: a .mmd file in git has no real-time cursors or multiplayer editing.
+- Rendering needs a Mermaid renderer (mermaid-cli, the Mermaid Live Editor, or a docs site with Mermaid support).
+- The style system is a starting palette, not a brand audit.
+- It does not guarantee any saving, and it never executes a payment or cancels a subscription for you.
+
+**Buy note:** $9 one-time, USDT TRC20 direct sale. Send $9 USDT to TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez, DM the tx hash to @agent2027boutique on Instagram, the hash is verified on-chain, then the download link is delivered.

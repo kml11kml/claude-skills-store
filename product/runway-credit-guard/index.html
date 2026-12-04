@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runway Credit Guard — Claude Code skill · $9 one-time · Priced Pain Finder</title>
+<meta name="description" content="Stop burning 625 credits on ten clips. Standard&#x27;s 625 credits buy about 52 seconds of Gen-4.5 video — ten 5-second clips — and a single prompt can consume 320 of them. U… $9 one-time, pay with USDT (TRC20).">
+<link rel="canonical" href="https://kml11kml.github.io/claude-skills-store/product/runway-credit-guard/">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Priced Pain Finder">
+<meta property="og:title" content="Runway Credit Guard — $9 one-time">
+<meta property="og:description" content="Stop burning 625 credits on ten clips.">
+<meta property="og:url" content="https://kml11kml.github.io/claude-skills-store/product/runway-credit-guard/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Runway Credit Guard — $9 one-time">
+<meta name="twitter:description" content="Stop burning 625 credits on ten clips.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Runway Credit Guard",
+  "description": "Stop burning 625 credits on ten clips.",
+  "brand": {
+    "@type": "Brand",
+    "name": "Priced Pain Finder"
+  },
+  "category": "Cost guard",
+  "url": "https://kml11kml.github.io/claude-skills-store/product/runway-credit-guard/",
+  "version": "0.1.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": 9,
+    "availability": "https://schema.org/InStock",
+    "url": "https://kml11kml.github.io/claude-skills-store/product/runway-credit-guard/",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}
+</script>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="has-sticky-buy">
+<header class="nav"><div class="wrap nav-inner"><a class="wordmark" href="../../"><span class="mark">$</span>Priced Pain <span>Finder</span></a><nav class="nav-links" aria-label="Main"><a href="../../#skills">Skills</a><a class="hide-sm" href="../../#how-it-works">How it works</a><a class="hide-sm" href="../../#faq">FAQ</a><a href="https://www.instagram.com/agent2027boutique" rel="noopener">Instagram</a><a class="btn nav-cta" href="#buy">Buy — $9</a></nav></div></header>
+<main class="wrap">
+<p class="breadcrumb"><a href="../../">Home</a> / <a href="../../#skills">Skills</a> / Cost guard / Runway Credit Guard</p>
+<div class="cover product-cover cover--h"><span class="cover-vendor">Runway</span><span class="cover-eyebrow">The bill that started it</span><span class="cover-amount">625 credits</span><span class="cover-label">≈ 52 seconds of Gen-4.5 video — gone in 6 days</span></div>
+<div class="product-head">
+<div>
+<span class="eyebrow">Claude Code skill</span>
+<h1>Runway Credit Guard</h1>
+<p class="lede" style="font-size:19px;color:var(--muted)">Stop burning 625 credits on ten clips.</p>
+<div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">Cost guard</span><span class="tag">v0.1.0</span><span class="tag">MIT licence</span></div>
+</div>
+<aside class="buy-box" aria-label="Buy this skill"><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · no subscription</span></div><p class="small muted">Claude Code skill · v0.1.0 · MIT licence</p><a class="btn" href="#buy">Buy with USDT — $9</a><p class="small"><strong>What you get:</strong> SKILL.md, scripts, skill.yaml, LICENSE. Download link delivered after payment is verified.</p><p class="small muted">No card checkout. No account needed. Payment is a manual USDT transfer — see the steps below.</p></aside>
+</div>
+
+<section class="reveal"><h2>The problem</h2><p>Standard&#x27;s 625 credits buy about 52 seconds of Gen-4.5 video — ten 5-second clips — and a single prompt can consume 320 of them. Users report that “625 credits disappear in minutes of retakes” and that they “burned through 625 credits in two hours just experimenting”. Failed runs still cost credits, there are no refunds when outputs fail. Runway scores 1.4/5 on Trustpilot from 132 reviews.</p></section>
+
+<section class="reveal"><h2>What it does</h2><ul class="checklist"><li>Budgets credits before the shoot — seconds × 12 (Gen-4.5) × (1 + expected retries), checked against the plan allowance, so a 30-second clip with two retries (1,080 credits) is priced before it is generated.</li><li>Draft on Turbo, finish on Gen-4.5 — test camera, framing and motion at 5 credits/second, spend 12 credits/second only on the approved take.</li><li>Caps retakes at 2 per clip — after that, fix the prompt or the input image instead of re-rolling the same prompt.</li><li>Audits a generation log — burn by model, cost per finished second in credits and dollars, retake tax, rate check, most expensive clip, burn rate and month projection, days until zero on every plan.</li><li>Picks the cheapest plan for your target footage — credits needed for your monthly finished seconds at your real cost per finished second, against every plan&#x27;s allowance.</li><li>Never invents a price — every dollar comes from Runway&#x27;s published plan prices (November 2026) and every credit from your log. Stdlib-only Python 3, no network, no API key, no account access.</li></ul></section>
+
+<section class="reveal"><h2>What&rsquo;s inside</h2><ul class="checklist"><li>SKILL.md — the full skill: shoot budget, Turbo drafting, retake cap, log audit, cheapest plan.</li><li>scripts/runway_credit_guard.py — stdlib-only Python 3 credit auditor.</li><li>examples/generations-example.csv — a 10-clip example generation log (example data, not a real account).</li><li>skill.yaml — skill metadata (name, version 0.1.0, description).</li><li>README.md — product page text with worked examples.</li><li>LICENSE — MIT.</li></ul>
+<p class="small muted">Stdlib-only Python. No network, no credentials. Install: copy the folder into <code class="inline">~/.claude/skills/</code> and ask Claude Code to use it.</p></section>
+
+<section class="reveal"><h2>Worked example &mdash; real output</h2><p class="example">Example data (the fixture in examples/generations-example.csv, not a real account): 10 clips in 6 days burned 605 of Standard&#x27;s 625 credits — 43.8% of them (265 credits) produced nothing: 3 retakes and 1 failed generation. At this pace the month projects to 3,025 credits ($72.60), and the credits run out in 6.2 days.</p>
+<p class="small muted">This is the output of the included script on the stated inputs, not a promise for your setup. Your numbers will differ; the skill prices yours.</p></section>
+
+<section class="reveal"><h2>Honest limits</h2><ul class="limits"><li>The skill audits a generation log you hand it. It cannot see your real Runway balance, your plan, or your usage — check the Runway dashboard (runwayml.com, Billing) before paying for anything.</li><li>Prices are Runway&#x27;s published prices as of November 2026 (Free $0/125 one-time credits, Standard $15/625, Pro $35/2,250, Max $95/9,500; Gen-4.5 and Gen-4 at 12 credits/second, Gen-4 Turbo at 5 credits/second); verify at runwayml.com/pricing and edit the PLANS and RATES tables in the script when they move.</li><li>Dollar figures use the plan&#x27;s credit value (price divided by monthly credits).</li><li>This skill reduces surprise credit burn. It does not guarantee any saving, it never executes a payment, and it never changes your Runway plan or settings.</li></ul></section>
+
+<section id="buy" class="reveal"><h2>Buy with USDT</h2><p>There is no card checkout on this store. Buying is a manual transfer, in four steps:</p><ol class="buy-steps"><li><strong>Send 9 USDT (TRC20)</strong> to this wallet address:</li></ol><div class="wallet"><code>TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez</code><button type="button" data-copy="TJ55nFLqS6uJ8hxE41QP4ZqEKzWJP51gez">Copy address</button></div><ol class="buy-steps" start="2"><li><strong>Send the transaction hash</strong> by Instagram DM to <a href="https://www.instagram.com/agent2027boutique" rel="noopener">@agent2027boutique</a>.</li><li><strong>We verify the hash on-chain</strong> (Tron network, TRC20).</li><li><strong>The download link is sent back</strong> to you in the same Instagram DM.</li></ol><p class="small muted">Send exactly 9 USDT on the TRC20 network. Sending on the wrong network, or a different amount, cannot be verified the same way — double-check the address before you send. Once the download link has been delivered, the sale is final: it is a digital file, so it cannot be returned.</p></section>
+
+<section class="reveal"><h2>You may also need</h2><div class="grid related"><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">Cost guard</span></div><h3><a href="../elevenlabs-credit-guard/">ElevenLabs Credit Guard</a></h3><p class="problem">Stop voice credits evaporating on discarded generations.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">Cost guard</span></div><h3><a href="../descript-credit-guard/">Descript Credit Guard</a></h3><p class="problem">Stop a month&#x27;s AI credits vanishing in 15 minutes.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article><article class="card"><div class="card-meta"><span class="tag">Claude Code</span><span class="tag tag-cat">Cost guard</span></div><h3><a href="../v0-credit-guard/">v0 Credit Guard</a></h3><p class="problem">Stop v0 burning your credits on failed fixes.</p><div class="price-row"><span class="price">$9</span><span class="price-note">one-time · USDT</span></div></article></div></section>
+</main>
+<footer><div class="wrap foot-grid"><div><p><strong>Priced Pain Finder</strong><br>Claude Code skills, priced by the pain they kill.<br>Every skill $9 one-time. Pay with USDT (TRC20).</p></div><div><p><a href="../../#skills">All skills</a><br><a href="../../#how-it-works">How buying works</a><br><a href="../../#faq">FAQ</a></p></div><div><p><a href="https://www.instagram.com/agent2027boutique" rel="noopener">Instagram: @agent2027boutique</a><br><span class="small">Questions or a payment hash? Send it by Instagram DM.</span></p></div></div><div class="wrap"><p class="small">All skills version 0.1.0, MIT licence. Prices inside the skills are snapshots read in November 2026 — verify current rates before relying on them. No skill guarantees a saving. This store makes no earnings claims.</p></div></footer>
+<div class="sticky-buy"><span class="sb-name">Runway Credit Guard</span><span class="sb-price">$9</span><a class="btn" href="#buy">Buy with USDT</a></div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>
